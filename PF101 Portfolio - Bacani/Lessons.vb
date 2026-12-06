@@ -97,8 +97,8 @@ Public Class Lessons
     End Sub
 
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
-        Week14_15Selector.Show()
-        Week14_15Selector.Update()
+        FPdashboard.Show()
+        FPdashboard.Update()
         Me.Hide()
     End Sub
 
@@ -148,5 +148,11 @@ Public Class Lessons
 
     Private Sub FlowLayoutPanel1_Paint(sender As Object, e As PaintEventArgs)
 
+    End Sub
+
+    Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
+        FPdashboard.Show()
+        FPdashboard.Update()
+        Me.Hide()
     End Sub
 End Class
