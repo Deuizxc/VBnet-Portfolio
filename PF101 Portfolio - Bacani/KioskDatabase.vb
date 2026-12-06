@@ -58,57 +58,39 @@ Friend Module KioskDatabase
 
     Friend Function ConnectAtStartup(owner As Form) As Boolean
         If sessionConnection IsNot Nothing Then Return True
-        Using dialog As New Form With {.Text = "Connect to MySQL", .Width = 350, .Height = 255,
-                .StartPosition = FormStartPosition.CenterParent, .FormBorderStyle = FormBorderStyle.FixedDialog,
-                .MinimizeBox = False, .MaximizeBox = False}
-            Dim labels = {"Server", "Port", "Username", "Password"}
-            Dim defaults = {"localhost", "3306", "", ""}
-            Dim fields(3) As TextBox
-            For i As Integer = 0 To 3
-                dialog.Controls.Add(New Label With {.Text = labels(i), .Left = 12, .Top = 20 + 36 * i})
-                fields(i) = New TextBox With {.Text = defaults(i), .Left = 115, .Top = 16 + 36 * i, .Width = 190}
-                dialog.Controls.Add(fields(i))
-            Next
-            fields(3).UseSystemPasswordChar = True
-            Dim connect As New Button With {.Text = "Connect", .Left = 215, .Top = 166, .Width = 90,
-                .DialogResult = DialogResult.OK}
-            dialog.Controls.Add(connect)
-            dialog.AcceptButton = connect
-            While dialog.ShowDialog(owner) = DialogResult.OK
+        Try
+            Dim settings As New MySqlConnectionStringBuilder With {
+                .Server = "localhost", .Port = 3306UI,
+                .UserID = If(Environment.GetEnvironmentVariable("PHANTOM_KIOSK_USER"), "root"),
+                .Password = If(Environment.GetEnvironmentVariable("PHANTOM_KIOSK_PASSWORD"), ""),
+                .Database = "phantom_kiosk", .AllowUserVariables = True}
+            Using connection As New MySqlConnection(settings.ConnectionString)
                 Try
-                    Dim settings As New MySqlConnectionStringBuilder With {
-                        .Server = fields(0).Text.Trim(), .Port = UInteger.Parse(fields(1).Text),
-                        .UserID = fields(2).Text.Trim(), .Password = fields(3).Text,
-                        .Database = "phantom_kiosk", .AllowUserVariables = True}
-                    Using connection As New MySqlConnection(settings.ConnectionString)
-                        Try
-                            connection.Open()
-                        Catch ex As MySqlException When ex.Number = 1049
-                            Dim serverSettings As New MySqlConnectionStringBuilder(settings.ConnectionString)
-                            serverSettings.Database = ""
-                            Using server As New MySqlConnection(serverSettings.ConnectionString)
-                                server.Open()
-                                RunSetup(server)
-                            End Using
-                            connection.Open()
-                        End Try
-                        Dim version As Object
-                        Try
-                            Using check As New MySqlCommand("SELECT version_no FROM kiosk_setup WHERE version_no=1", connection)
-                                version = check.ExecuteScalar()
-                            End Using
-                        Catch ex As MySqlException When ex.Number = 1146
-                            version = Nothing
-                        End Try
-                        If version Is Nothing Then RunSetup(connection)
+                    connection.Open()
+                Catch ex As MySqlException When ex.Number = 1049
+                    Dim serverSettings As New MySqlConnectionStringBuilder(settings.ConnectionString)
+                    serverSettings.Database = ""
+                    Using server As New MySqlConnection(serverSettings.ConnectionString)
+                        server.Open()
+                        RunSetup(server)
                     End Using
-                    sessionConnection = settings.ConnectionString
-                    Return True
-                Catch ex As Exception
-                    ShowDatabaseError(owner, "Check your MySQL login and that the server is running. If setup permission is denied, ask the database administrator to import phantom_kiosk.sql.", ex)
+                    connection.Open()
                 End Try
-            End While
-        End Using
+                Dim version As Object
+                Try
+                    Using check As New MySqlCommand("SELECT version_no FROM kiosk_setup WHERE version_no=1", connection)
+                        version = check.ExecuteScalar()
+                    End Using
+                Catch ex As MySqlException When ex.Number = 1146
+                    version = Nothing
+                End Try
+                If version Is Nothing Then RunSetup(connection)
+            End Using
+            sessionConnection = settings.ConnectionString
+            Return True
+        Catch ex As Exception
+            ShowDatabaseError(owner, "Could not open phantom_kiosk. Check that MySQL is running on localhost:3306. For a custom account, set PHANTOM_KIOSK_USER and PHANTOM_KIOSK_PASSWORD in Windows and restart the portfolio or Visual Studio.", ex)
+        End Try
         Return False
     End Function
 
