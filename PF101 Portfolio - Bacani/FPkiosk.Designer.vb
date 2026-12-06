@@ -22,7 +22,7 @@ Partial Class FPkiosk
         btnCatBurgers = New PortfolioCommandButton()
         btnCatDrinks = New PortfolioCommandButton()
         btnCatDesserts = New PortfolioCommandButton()
-        flpMenuGrid = New FlowLayoutPanel()
+        flpMenuGrid = New KioskPhotoMenuGrid()
         pnlCartContainer = New Panel()
         lblCartHeader = New Label()
         flpCartItems = New FlowLayoutPanel()
@@ -267,7 +267,7 @@ Partial Class FPkiosk
     Friend WithEvents btnCatBurgers As Button
     Friend WithEvents btnCatDrinks As Button
     Friend WithEvents btnCatDesserts As Button
-    Friend WithEvents flpMenuGrid As FlowLayoutPanel
+    Friend WithEvents flpMenuGrid As KioskPhotoMenuGrid
     Friend WithEvents pnlCartContainer As Panel
     Friend WithEvents lblCartHeader As Label
     Friend WithEvents flpCartItems As FlowLayoutPanel
@@ -277,4 +277,104 @@ Partial Class FPkiosk
     Friend WithEvents lblTotalValue As Label
     Friend WithEvents btnPay As Button
     Friend WithEvents btnBack As Button
+End Class
+
+' Frames product pictures created by the kiosk, including cards added after a category change.
+Public Class KioskPhotoMenuGrid
+    Inherits FlowLayoutPanel
+
+    Private ReadOnly crops As New System.Runtime.CompilerServices.ConditionalWeakTable(Of Image, PhotoCrop)()
+
+    Protected Overrides Sub OnControlAdded(e As ControlEventArgs)
+        MyBase.OnControlAdded(e)
+        Watch(e.Control)
+    End Sub
+
+    Private Sub Watch(child As Control)
+        RemoveHandler child.ControlAdded, AddressOf ChildAdded
+        AddHandler child.ControlAdded, AddressOf ChildAdded
+        Dim photo = TryCast(child, PictureBox)
+        If photo IsNot Nothing Then
+            photo.BackColor = Color.White
+            RemoveHandler photo.Paint, AddressOf FramePhoto
+            AddHandler photo.Paint, AddressOf FramePhoto
+        End If
+        For Each nested As Control In child.Controls
+            Watch(nested)
+        Next
+    End Sub
+
+    Private Sub ChildAdded(sender As Object, e As ControlEventArgs)
+        Watch(e.Control)
+    End Sub
+
+    Private Sub FramePhoto(sender As Object, e As PaintEventArgs)
+        Dim photo = DirectCast(sender, PictureBox)
+        Dim source As Image = If(photo.Image, photo.BackgroundImage)
+        If source Is Nothing Then Return
+        Dim w = photo.ClientSize.Width
+        Dim h = photo.ClientSize.Height
+        If w < 8 OrElse h < 8 Then Return
+
+        Dim crop = crops.GetValue(source, Function(img) New PhotoCrop(img)).Bounds
+        Dim margin = Math.Max(2, CInt(Math.Min(w, h) * 0.06))
+        Dim scale = Math.Min((w - 2 * margin) / crop.Width, (h - 2 * margin) / crop.Height)
+        Dim dw = CSng(crop.Width * scale)
+        Dim dh = CSng(crop.Height * scale)
+        Dim target As New RectangleF((w - dw) / 2.0F, (h - dh) / 2.0F, dw, dh)
+        Dim state = e.Graphics.Save()
+        Try
+            e.Graphics.Clear(Color.White)
+            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic
+            e.Graphics.DrawImage(source, target, crop, GraphicsUnit.Pixel)
+            Dim corner = Math.Max(4, Math.Min(w, h) \ 8)
+            Using accent As New SolidBrush(Color.FromArgb(184, 12, 36))
+                e.Graphics.FillPolygon(accent, New Point() {New Point(w - corner, 0), New Point(w, 0), New Point(w, corner)})
+            End Using
+        Finally
+            e.Graphics.Restore(state)
+        End Try
+    End Sub
+
+    Private Class PhotoCrop
+        Public ReadOnly Bounds As RectangleF
+
+        Public Sub New(source As Image)
+            Bounds = New RectangleF(0, 0, source.Width, source.Height)
+            Const side As Integer = 96
+            Using sample As New Bitmap(side, side)
+                Using g = Graphics.FromImage(sample)
+                    g.Clear(Color.White)
+                    g.DrawImage(source, New Rectangle(0, 0, side, side))
+                End Using
+                Dim paper = sample.GetPixel(0, 0)
+                If Math.Min(paper.R, Math.Min(paper.G, paper.B)) < 220 Then Return
+                For Each pt As Point In {New Point(side - 1, 0), New Point(0, side - 1), New Point(side - 1, side - 1)}
+                    If Diff(sample.GetPixel(pt.X, pt.Y), paper) > 12 Then Return
+                Next
+                Dim left = side, top = side, right = -1, bottom = -1
+                For y As Integer = 0 To side - 1
+                    For x As Integer = 0 To side - 1
+                        If Diff(sample.GetPixel(x, y), paper) > 15 Then
+                            left = Math.Min(left, x)
+                            top = Math.Min(top, y)
+                            right = Math.Max(right, x)
+                            bottom = Math.Max(bottom, y)
+                        End If
+                    Next
+                Next
+                If right - left < 8 OrElse bottom - top < 8 Then Return
+                left = Math.Max(0, left - 3)
+                top = Math.Max(0, top - 3)
+                right = Math.Min(side, right + 4)
+                bottom = Math.Min(side, bottom + 4)
+                Bounds = RectangleF.FromLTRB(left / CSng(side) * source.Width, top / CSng(side) * source.Height,
+                                             right / CSng(side) * source.Width, bottom / CSng(side) * source.Height)
+            End Using
+        End Sub
+
+        Private Shared Function Diff(a As Color, b As Color) As Integer
+            Return Math.Max(Math.Abs(CInt(a.R) - b.R), Math.Max(Math.Abs(CInt(a.G) - b.G), Math.Abs(CInt(a.B) - b.B)))
+        End Function
+    End Class
 End Class
