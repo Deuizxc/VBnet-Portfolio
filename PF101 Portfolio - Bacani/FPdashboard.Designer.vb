@@ -36,7 +36,7 @@ Partial Class FPdashboard
         btnKiosk.Font = New Font("Segoe UI", 13F, FontStyle.Bold)
         btnKiosk.ForeColor = Color.White
         btnKiosk.ImageAlign = ContentAlignment.MiddleLeft
-        btnKiosk.Location = New Point(490, 56)
+        btnKiosk.Location = New Point(490, 69)
         btnKiosk.MenuSymbol = "▶"
         btnKiosk.Name = "btnKiosk"
         btnKiosk.Padding = New Padding(16, 0, 12, 0)
@@ -58,7 +58,7 @@ Partial Class FPdashboard
         btnInventory.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         btnInventory.ForeColor = Color.White
         btnInventory.ImageAlign = ContentAlignment.MiddleLeft
-        btnInventory.Location = New Point(490, 212)
+        btnInventory.Location = New Point(490, 226)
         btnInventory.MenuSymbol = "▣"
         btnInventory.Name = "btnInventory"
         btnInventory.Padding = New Padding(16, 0, 12, 0)
@@ -81,7 +81,7 @@ Partial Class FPdashboard
         btnOrders.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         btnOrders.ForeColor = Color.White
         btnOrders.ImageAlign = ContentAlignment.MiddleLeft
-        btnOrders.Location = New Point(490, 135)
+        btnOrders.Location = New Point(490, 149)
         btnOrders.MenuSymbol = "☷"
         btnOrders.Name = "btnOrders"
         btnOrders.Padding = New Padding(16, 0, 12, 0)
@@ -104,7 +104,7 @@ Partial Class FPdashboard
         btnReports.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         btnReports.ForeColor = Color.White
         btnReports.ImageAlign = ContentAlignment.MiddleLeft
-        btnReports.Location = New Point(490, 286)
+        btnReports.Location = New Point(490, 307)
         btnReports.MenuSymbol = "▥"
         btnReports.Name = "btnReports"
         btnReports.Padding = New Padding(16, 0, 12, 0)
