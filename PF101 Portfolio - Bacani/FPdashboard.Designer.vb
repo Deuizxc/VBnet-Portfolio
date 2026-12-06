@@ -23,18 +23,18 @@ Partial Class FPdashboard
         btnOrders = New FPdashboardMenuButton()
         btnReports = New FPdashboardMenuButton()
         btnClose = New FPdashboardMenuButton()
+        Button1 = New Button()
         SuspendLayout()
         ' 
         ' btnKiosk
         ' 
-        btnKiosk.BackColor = Color.FromArgb(190, 22, 49)
+        btnKiosk.BackColor = Color.FromArgb(CByte(190), CByte(22), CByte(49))
         btnKiosk.Cursor = Cursors.Hand
-        btnKiosk.FlatAppearance.BorderColor = Color.FromArgb(190, 22, 49)
-        btnKiosk.FlatAppearance.BorderSize = 1
-        btnKiosk.FlatAppearance.MouseDownBackColor = Color.FromArgb(154, 16, 37)
-        btnKiosk.FlatAppearance.MouseOverBackColor = Color.FromArgb(211, 34, 61)
+        btnKiosk.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(22), CByte(49))
+        btnKiosk.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(154), CByte(16), CByte(37))
+        btnKiosk.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(211), CByte(34), CByte(61))
         btnKiosk.FlatStyle = FlatStyle.Flat
-        btnKiosk.Font = New Font("Segoe UI", 13.0F, FontStyle.Bold)
+        btnKiosk.Font = New Font("Segoe UI", 13F, FontStyle.Bold)
         btnKiosk.ForeColor = Color.White
         btnKiosk.ImageAlign = ContentAlignment.MiddleLeft
         btnKiosk.Location = New Point(490, 56)
@@ -48,40 +48,15 @@ Partial Class FPdashboard
         btnKiosk.TextImageRelation = TextImageRelation.ImageBeforeText
         btnKiosk.UseVisualStyleBackColor = False
         ' 
-        ' btnOrders
-        ' 
-        btnOrders.BackColor = Color.FromArgb(22, 22, 24)
-        btnOrders.Cursor = Cursors.Hand
-        btnOrders.FlatAppearance.BorderColor = Color.FromArgb(84, 47, 53)
-        btnOrders.FlatAppearance.BorderSize = 1
-        btnOrders.FlatAppearance.MouseDownBackColor = Color.FromArgb(54, 31, 38)
-        btnOrders.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 30, 34)
-        btnOrders.FlatStyle = FlatStyle.Flat
-        btnOrders.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
-        btnOrders.ForeColor = Color.White
-        btnOrders.ImageAlign = ContentAlignment.MiddleLeft
-        btnOrders.Location = New Point(490, 135)
-        btnOrders.MenuSymbol = "☷"
-        btnOrders.Name = "btnOrders"
-        btnOrders.Padding = New Padding(16, 0, 12, 0)
-        btnOrders.ShowAccent = True
-        btnOrders.Size = New Size(415, 55)
-        btnOrders.TabIndex = 1
-        btnOrders.Text = "Order Queue"
-        btnOrders.TextAlign = ContentAlignment.MiddleLeft
-        btnOrders.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnOrders.UseVisualStyleBackColor = False
-        ' 
         ' btnInventory
         ' 
-        btnInventory.BackColor = Color.FromArgb(22, 22, 24)
+        btnInventory.BackColor = Color.FromArgb(CByte(22), CByte(22), CByte(24))
         btnInventory.Cursor = Cursors.Hand
-        btnInventory.FlatAppearance.BorderColor = Color.FromArgb(84, 47, 53)
-        btnInventory.FlatAppearance.BorderSize = 1
-        btnInventory.FlatAppearance.MouseDownBackColor = Color.FromArgb(54, 31, 38)
-        btnInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 30, 34)
+        btnInventory.FlatAppearance.BorderColor = Color.FromArgb(CByte(84), CByte(47), CByte(53))
+        btnInventory.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(54), CByte(31), CByte(38))
+        btnInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(42), CByte(30), CByte(34))
         btnInventory.FlatStyle = FlatStyle.Flat
-        btnInventory.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
+        btnInventory.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         btnInventory.ForeColor = Color.White
         btnInventory.ImageAlign = ContentAlignment.MiddleLeft
         btnInventory.Location = New Point(490, 212)
@@ -96,16 +71,38 @@ Partial Class FPdashboard
         btnInventory.TextImageRelation = TextImageRelation.ImageBeforeText
         btnInventory.UseVisualStyleBackColor = False
         ' 
+        ' btnOrders
+        ' 
+        btnOrders.BackColor = Color.FromArgb(CByte(22), CByte(22), CByte(24))
+        btnOrders.Cursor = Cursors.Hand
+        btnOrders.FlatAppearance.BorderColor = Color.FromArgb(CByte(84), CByte(47), CByte(53))
+        btnOrders.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(54), CByte(31), CByte(38))
+        btnOrders.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(42), CByte(30), CByte(34))
+        btnOrders.FlatStyle = FlatStyle.Flat
+        btnOrders.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
+        btnOrders.ForeColor = Color.White
+        btnOrders.ImageAlign = ContentAlignment.MiddleLeft
+        btnOrders.Location = New Point(490, 135)
+        btnOrders.MenuSymbol = "☷"
+        btnOrders.Name = "btnOrders"
+        btnOrders.Padding = New Padding(16, 0, 12, 0)
+        btnOrders.ShowAccent = True
+        btnOrders.Size = New Size(415, 55)
+        btnOrders.TabIndex = 1
+        btnOrders.Text = "Order Queue"
+        btnOrders.TextAlign = ContentAlignment.MiddleLeft
+        btnOrders.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnOrders.UseVisualStyleBackColor = False
+        ' 
         ' btnReports
         ' 
-        btnReports.BackColor = Color.FromArgb(22, 22, 24)
+        btnReports.BackColor = Color.FromArgb(CByte(22), CByte(22), CByte(24))
         btnReports.Cursor = Cursors.Hand
-        btnReports.FlatAppearance.BorderColor = Color.FromArgb(84, 47, 53)
-        btnReports.FlatAppearance.BorderSize = 1
-        btnReports.FlatAppearance.MouseDownBackColor = Color.FromArgb(54, 31, 38)
-        btnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 30, 34)
+        btnReports.FlatAppearance.BorderColor = Color.FromArgb(CByte(84), CByte(47), CByte(53))
+        btnReports.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(54), CByte(31), CByte(38))
+        btnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(42), CByte(30), CByte(34))
         btnReports.FlatStyle = FlatStyle.Flat
-        btnReports.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
+        btnReports.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         btnReports.ForeColor = Color.White
         btnReports.ImageAlign = ContentAlignment.MiddleLeft
         btnReports.Location = New Point(490, 286)
@@ -122,14 +119,13 @@ Partial Class FPdashboard
         ' 
         ' btnClose
         ' 
-        btnClose.BackColor = Color.FromArgb(22, 22, 24)
+        btnClose.BackColor = Color.FromArgb(CByte(22), CByte(22), CByte(24))
         btnClose.Cursor = Cursors.Hand
-        btnClose.FlatAppearance.BorderColor = Color.FromArgb(84, 47, 53)
-        btnClose.FlatAppearance.BorderSize = 1
-        btnClose.FlatAppearance.MouseDownBackColor = Color.FromArgb(54, 31, 38)
-        btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 30, 34)
+        btnClose.FlatAppearance.BorderColor = Color.FromArgb(CByte(84), CByte(47), CByte(53))
+        btnClose.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(54), CByte(31), CByte(38))
+        btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(42), CByte(30), CByte(34))
         btnClose.FlatStyle = FlatStyle.Flat
-        btnClose.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
+        btnClose.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         btnClose.ForeColor = Color.Gainsboro
         btnClose.ImageAlign = ContentAlignment.MiddleLeft
         btnClose.Location = New Point(764, 365)
@@ -143,19 +139,38 @@ Partial Class FPdashboard
         btnClose.TextImageRelation = TextImageRelation.ImageBeforeText
         btnClose.UseVisualStyleBackColor = False
         ' 
+        ' Button1
+        ' 
+        Button1.BackColor = Color.Transparent
+        Button1.BackgroundImage = CType(resources.GetObject("Button1.BackgroundImage"), Image)
+        Button1.BackgroundImageLayout = ImageLayout.Stretch
+        Button1.FlatAppearance.BorderSize = 0
+        Button1.FlatAppearance.MouseDownBackColor = Color.Transparent
+        Button1.FlatAppearance.MouseOverBackColor = Color.Transparent
+        Button1.FlatStyle = FlatStyle.Flat
+        Button1.Font = New Font("p5hatty", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Button1.ForeColor = Color.Transparent
+        Button1.Location = New Point(24, 22)
+        Button1.Name = "Button1"
+        Button1.Size = New Size(83, 33)
+        Button1.TabIndex = 16
+        Button1.UseVisualStyleBackColor = False
+        ' 
         ' FPdashboard
         ' 
-        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.DarkGray
         BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), Image)
         BackgroundImageLayout = ImageLayout.Stretch
         ClientSize = New Size(940, 450)
+        Controls.Add(Button1)
         Controls.Add(btnClose)
         Controls.Add(btnReports)
         Controls.Add(btnOrders)
         Controls.Add(btnInventory)
         Controls.Add(btnKiosk)
+        DoubleBuffered = True
         FormBorderStyle = FormBorderStyle.None
         Name = "FPdashboard"
         StartPosition = FormStartPosition.CenterScreen
@@ -167,4 +182,5 @@ Partial Class FPdashboard
     Friend WithEvents btnOrders As FPdashboardMenuButton
     Friend WithEvents btnReports As FPdashboardMenuButton
     Friend WithEvents btnClose As FPdashboardMenuButton
+    Friend WithEvents Button1 As Button
 End Class
