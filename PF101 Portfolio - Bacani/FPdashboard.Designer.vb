@@ -22,7 +22,6 @@ Partial Class FPdashboard
         btnInventory = New FPdashboardMenuButton()
         btnOrders = New FPdashboardMenuButton()
         btnReports = New FPdashboardMenuButton()
-        btnClose = New FPdashboardMenuButton()
         Button1 = New Button()
         SuspendLayout()
         ' 
@@ -117,28 +116,6 @@ Partial Class FPdashboard
         btnReports.TextImageRelation = TextImageRelation.ImageBeforeText
         btnReports.UseVisualStyleBackColor = False
         ' 
-        ' btnClose
-        ' 
-        btnClose.BackColor = Color.FromArgb(CByte(22), CByte(22), CByte(24))
-        btnClose.Cursor = Cursors.Hand
-        btnClose.FlatAppearance.BorderColor = Color.FromArgb(CByte(84), CByte(47), CByte(53))
-        btnClose.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(54), CByte(31), CByte(38))
-        btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(42), CByte(30), CByte(34))
-        btnClose.FlatStyle = FlatStyle.Flat
-        btnClose.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
-        btnClose.ForeColor = Color.Gainsboro
-        btnClose.ImageAlign = ContentAlignment.MiddleLeft
-        btnClose.Location = New Point(764, 365)
-        btnClose.MenuSymbol = "↪"
-        btnClose.Name = "btnClose"
-        btnClose.Padding = New Padding(16, 0, 12, 0)
-        btnClose.Size = New Size(141, 36)
-        btnClose.TabIndex = 4
-        btnClose.Text = "Exit"
-        btnClose.TextAlign = ContentAlignment.MiddleLeft
-        btnClose.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnClose.UseVisualStyleBackColor = False
-        ' 
         ' Button1
         ' 
         Button1.BackColor = Color.Transparent
@@ -165,7 +142,6 @@ Partial Class FPdashboard
         BackgroundImageLayout = ImageLayout.Stretch
         ClientSize = New Size(940, 450)
         Controls.Add(Button1)
-        Controls.Add(btnClose)
         Controls.Add(btnReports)
         Controls.Add(btnOrders)
         Controls.Add(btnInventory)
@@ -181,6 +157,5 @@ Partial Class FPdashboard
     Friend WithEvents btnInventory As FPdashboardMenuButton
     Friend WithEvents btnOrders As FPdashboardMenuButton
     Friend WithEvents btnReports As FPdashboardMenuButton
-    Friend WithEvents btnClose As FPdashboardMenuButton
     Friend WithEvents Button1 As Button
 End Class

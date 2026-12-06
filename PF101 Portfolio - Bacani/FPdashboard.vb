@@ -31,7 +31,7 @@ Public Class FPdashboard
         Me.Hide()
     End Sub
 
-    Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+    Private Sub btnClose_Click(sender As Object, e As EventArgs)
         Application.Exit()
     End Sub
 
