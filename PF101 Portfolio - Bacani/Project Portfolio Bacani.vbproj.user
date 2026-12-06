@@ -52,6 +52,12 @@
     <Compile Update="Portfolio.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="PortfolioCommandButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="PortfolioTitleBanner.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="Profile.vb">
       <SubType>Form</SubType>
     </Compile>

@@ -17,11 +17,11 @@ Partial Class FPkiosk
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        lblTitle = New Label()
+        lblTitle = New PortfolioTitleBanner()
         pnlCategories = New FlowLayoutPanel()
-        btnCatBurgers = New Button()
-        btnCatDrinks = New Button()
-        btnCatDesserts = New Button()
+        btnCatBurgers = New PortfolioCommandButton()
+        btnCatDrinks = New PortfolioCommandButton()
+        btnCatDesserts = New PortfolioCommandButton()
         flpMenuGrid = New FlowLayoutPanel()
         pnlCartContainer = New Panel()
         lblCartHeader = New Label()
@@ -30,26 +30,30 @@ Partial Class FPkiosk
         lblTaxValue = New Label()
         lblTotalLabel = New Label()
         lblTotalValue = New Label()
-        btnPay = New Button()
-        btnBack = New Button()
+        btnPay = New PortfolioCommandButton()
+        btnBack = New PortfolioCommandButton()
         pnlCategories.SuspendLayout()
         pnlCartContainer.SuspendLayout()
         SuspendLayout()
         ' 
         ' lblTitle
         ' 
-        lblTitle.AutoSize = True
-        lblTitle.Font = New Font("Segoe UI", 16.25F, FontStyle.Bold)
-        lblTitle.ForeColor = Color.White
+        lblTitle.AutoSize = False
+        lblTitle.Font = New Font("Arial", 16F, FontStyle.Bold Or FontStyle.Italic)
+        lblTitle.ForeColor = Color.WhiteSmoke
         lblTitle.Location = New Point(30, 15)
+        lblTitle.BackColor = Color.FromArgb(20, 20, 23)
+        lblTitle.Padding = New Padding(10, 0, 0, 0)
+        lblTitle.UseMnemonic = False
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft
         lblTitle.Name = "lblTitle"
-        lblTitle.Size = New Size(260, 30)
+        lblTitle.Size = New Size(520, 37)
         lblTitle.TabIndex = 0
         lblTitle.Text = "SELF-ORDER KIOSK POS"
         ' 
         ' pnlCategories
         ' 
-        pnlCategories.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        pnlCategories.BackColor = Color.FromArgb(39, 39, 44)
         pnlCategories.Controls.Add(btnCatBurgers)
         pnlCategories.Controls.Add(btnCatDrinks)
         pnlCategories.Controls.Add(btnCatDesserts)
@@ -60,62 +64,62 @@ Partial Class FPkiosk
         ' 
         ' btnCatBurgers
         ' 
-        btnCatBurgers.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnCatBurgers.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnCatBurgers.FlatAppearance.BorderSize = 2
-        btnCatBurgers.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnCatBurgers.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnCatBurgers.BackColor = Color.FromArgb(20, 20, 23)
+        btnCatBurgers.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnCatBurgers.FlatAppearance.BorderSize = 0
+        btnCatBurgers.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
+        btnCatBurgers.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
         btnCatBurgers.FlatStyle = FlatStyle.Flat
-        btnCatBurgers.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
-        btnCatBurgers.ForeColor = Color.White
+        btnCatBurgers.Font = New Font("Arial", 9F, FontStyle.Bold Or FontStyle.Italic)
+        btnCatBurgers.ForeColor = Color.WhiteSmoke
         btnCatBurgers.Location = New Point(8, 8)
         btnCatBurgers.Margin = New Padding(8)
         btnCatBurgers.Name = "btnCatBurgers"
         btnCatBurgers.Size = New Size(164, 35)
         btnCatBurgers.TabIndex = 0
-        btnCatBurgers.Text = "🍔 Meals"
+        btnCatBurgers.Text = "MEALS"
         btnCatBurgers.UseVisualStyleBackColor = False
         ' 
         ' btnCatDrinks
         ' 
-        btnCatDrinks.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnCatDrinks.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnCatDrinks.FlatAppearance.BorderSize = 2
-        btnCatDrinks.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnCatDrinks.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnCatDrinks.BackColor = Color.FromArgb(20, 20, 23)
+        btnCatDrinks.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnCatDrinks.FlatAppearance.BorderSize = 0
+        btnCatDrinks.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
+        btnCatDrinks.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
         btnCatDrinks.FlatStyle = FlatStyle.Flat
-        btnCatDrinks.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
-        btnCatDrinks.ForeColor = Color.White
+        btnCatDrinks.Font = New Font("Arial", 9F, FontStyle.Bold Or FontStyle.Italic)
+        btnCatDrinks.ForeColor = Color.WhiteSmoke
         btnCatDrinks.Location = New Point(188, 8)
         btnCatDrinks.Margin = New Padding(8)
         btnCatDrinks.Name = "btnCatDrinks"
         btnCatDrinks.Size = New Size(164, 35)
         btnCatDrinks.TabIndex = 1
-        btnCatDrinks.Text = ChrW(55358) & ChrW(56676) & " Drinks"
+        btnCatDrinks.Text = "DRINKS"
         btnCatDrinks.UseVisualStyleBackColor = False
         ' 
         ' btnCatDesserts
         ' 
-        btnCatDesserts.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnCatDesserts.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnCatDesserts.FlatAppearance.BorderSize = 2
-        btnCatDesserts.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnCatDesserts.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnCatDesserts.BackColor = Color.FromArgb(20, 20, 23)
+        btnCatDesserts.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnCatDesserts.FlatAppearance.BorderSize = 0
+        btnCatDesserts.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
+        btnCatDesserts.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
         btnCatDesserts.FlatStyle = FlatStyle.Flat
-        btnCatDesserts.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
-        btnCatDesserts.ForeColor = Color.White
+        btnCatDesserts.Font = New Font("Arial", 9F, FontStyle.Bold Or FontStyle.Italic)
+        btnCatDesserts.ForeColor = Color.WhiteSmoke
         btnCatDesserts.Location = New Point(368, 8)
         btnCatDesserts.Margin = New Padding(8)
         btnCatDesserts.Name = "btnCatDesserts"
         btnCatDesserts.Size = New Size(164, 35)
         btnCatDesserts.TabIndex = 2
-        btnCatDesserts.Text = "🍦 Desserts"
+        btnCatDesserts.Text = "DESSERTS"
         btnCatDesserts.UseVisualStyleBackColor = False
         ' 
         ' flpMenuGrid
         ' 
         flpMenuGrid.AutoScroll = True
-        flpMenuGrid.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        flpMenuGrid.BackColor = Color.FromArgb(20, 20, 23)
         flpMenuGrid.BorderStyle = BorderStyle.FixedSingle
         flpMenuGrid.Location = New Point(30, 120)
         flpMenuGrid.Name = "flpMenuGrid"
@@ -124,7 +128,7 @@ Partial Class FPkiosk
         ' 
         ' pnlCartContainer
         ' 
-        pnlCartContainer.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        pnlCartContainer.BackColor = Color.FromArgb(39, 39, 44)
         pnlCartContainer.BorderStyle = BorderStyle.FixedSingle
         pnlCartContainer.Controls.Add(lblCartHeader)
         pnlCartContainer.Controls.Add(flpCartItems)
@@ -142,9 +146,11 @@ Partial Class FPkiosk
         ' lblCartHeader
         ' 
         lblCartHeader.AutoSize = True
-        lblCartHeader.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold)
-        lblCartHeader.ForeColor = Color.White
+        lblCartHeader.Font = New Font("Arial", 11.25F, FontStyle.Bold Or FontStyle.Italic)
+        lblCartHeader.ForeColor = Color.WhiteSmoke
         lblCartHeader.Location = New Point(15, 12)
+        lblCartHeader.Padding = New Padding(7, 0, 7, 0)
+        lblCartHeader.BackColor = Color.FromArgb(184, 12, 36)
         lblCartHeader.Name = "lblCartHeader"
         lblCartHeader.Size = New Size(106, 20)
         lblCartHeader.TabIndex = 0
@@ -153,7 +159,7 @@ Partial Class FPkiosk
         ' flpCartItems
         ' 
         flpCartItems.AutoScroll = True
-        flpCartItems.BackColor = Color.FromArgb(CByte(28), CByte(28), CByte(28))
+        flpCartItems.BackColor = Color.FromArgb(20, 20, 23)
         flpCartItems.Location = New Point(15, 45)
         flpCartItems.Name = "flpCartItems"
         flpCartItems.Size = New Size(308, 200)
@@ -162,7 +168,7 @@ Partial Class FPkiosk
         ' lblTaxLabel
         ' 
         lblTaxLabel.AutoSize = True
-        lblTaxLabel.ForeColor = Color.DarkGray
+        lblTaxLabel.ForeColor = Color.WhiteSmoke
         lblTaxLabel.Location = New Point(15, 258)
         lblTaxLabel.Name = "lblTaxLabel"
         lblTaxLabel.Size = New Size(57, 15)
@@ -172,7 +178,7 @@ Partial Class FPkiosk
         ' lblTaxValue
         ' 
         lblTaxValue.AutoSize = True
-        lblTaxValue.ForeColor = Color.White
+        lblTaxValue.ForeColor = Color.WhiteSmoke
         lblTaxValue.Location = New Point(255, 258)
         lblTaxValue.Name = "lblTaxValue"
         lblTaxValue.Size = New Size(35, 15)
@@ -183,7 +189,7 @@ Partial Class FPkiosk
         ' 
         lblTotalLabel.AutoSize = True
         lblTotalLabel.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold)
-        lblTotalLabel.ForeColor = Color.White
+        lblTotalLabel.ForeColor = Color.WhiteSmoke
         lblTotalLabel.Location = New Point(15, 285)
         lblTotalLabel.Name = "lblTotalLabel"
         lblTotalLabel.Size = New Size(44, 20)
@@ -194,7 +200,7 @@ Partial Class FPkiosk
         ' 
         lblTotalValue.AutoSize = True
         lblTotalValue.Font = New Font("Segoe UI", 12.25F, FontStyle.Bold)
-        lblTotalValue.ForeColor = Color.LimeGreen
+        lblTotalValue.ForeColor = Color.WhiteSmoke
         lblTotalValue.Location = New Point(220, 283)
         lblTotalValue.Name = "lblTotalValue"
         lblTotalValue.Size = New Size(56, 23)
@@ -203,14 +209,14 @@ Partial Class FPkiosk
         ' 
         ' btnPay
         ' 
-        btnPay.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnPay.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnPay.FlatAppearance.BorderSize = 2
-        btnPay.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnPay.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnPay.BackColor = Color.FromArgb(184, 12, 36)
+        btnPay.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnPay.FlatAppearance.BorderSize = 0
+        btnPay.FlatAppearance.MouseDownBackColor = Color.FromArgb(137, 9, 29)
+        btnPay.FlatAppearance.MouseOverBackColor = Color.FromArgb(137, 9, 29)
         btnPay.FlatStyle = FlatStyle.Flat
-        btnPay.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
-        btnPay.ForeColor = Color.White
+        btnPay.Font = New Font("Arial", 10F, FontStyle.Bold Or FontStyle.Italic)
+        btnPay.ForeColor = Color.WhiteSmoke
         btnPay.Location = New Point(15, 320)
         btnPay.Name = "btnPay"
         btnPay.Size = New Size(145, 38)
@@ -220,14 +226,14 @@ Partial Class FPkiosk
         ' 
         ' btnBack
         ' 
-        btnBack.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnBack.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnBack.FlatAppearance.BorderSize = 2
-        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnBack.BackColor = Color.FromArgb(20, 20, 23)
+        btnBack.FlatAppearance.BorderColor = Color.WhiteSmoke
+        btnBack.FlatAppearance.BorderSize = 0
+        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
+        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
         btnBack.FlatStyle = FlatStyle.Flat
-        btnBack.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
-        btnBack.ForeColor = Color.White
+        btnBack.Font = New Font("Arial", 10F, FontStyle.Bold Or FontStyle.Italic)
+        btnBack.ForeColor = Color.WhiteSmoke
         btnBack.Location = New Point(175, 320)
         btnBack.Name = "btnBack"
         btnBack.Size = New Size(145, 38)
@@ -239,7 +245,7 @@ Partial Class FPkiosk
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.Silver
+        BackColor = Color.FromArgb(20, 20, 23)
         ClientSize = New Size(940, 440)
         Controls.Add(pnlCartContainer)
         Controls.Add(flpMenuGrid)

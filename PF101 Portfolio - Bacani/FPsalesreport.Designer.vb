@@ -19,8 +19,8 @@ Partial Class FPsalesreport
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
-        lblTitle = New Label()
-        btnBack = New Button()
+        lblTitle = New PortfolioTitleBanner()
+        btnBack = New PortfolioCommandButton()
         pnlCard1 = New Panel()
         lblTotalRevenue = New Label()
         lblRevTitle = New Label()
@@ -31,7 +31,7 @@ Partial Class FPsalesreport
         lblAvgTicket = New Label()
         lblAvgTitle = New Label()
         pnlGridContainer = New Panel()
-        btnExport = New Button()
+        btnExport = New PortfolioCommandButton()
         dgvSales = New DataGridView()
         txtSearch = New TextBox()
         lblSearch = New Label()
@@ -45,25 +45,29 @@ Partial Class FPsalesreport
         ' 
         ' lblTitle
         ' 
-        lblTitle.AutoSize = True
-        lblTitle.Font = New Font("Segoe UI", 16.25F, FontStyle.Bold)
-        lblTitle.ForeColor = Color.White
+        lblTitle.AutoSize = False
+        lblTitle.Font = New Font("Arial", 16F, FontStyle.Bold Or FontStyle.Italic)
+        lblTitle.ForeColor = Color.WhiteSmoke
         lblTitle.Location = New Point(25, 15)
+        lblTitle.BackColor = Color.FromArgb(20, 20, 23)
+        lblTitle.Padding = New Padding(10, 0, 0, 0)
+        lblTitle.UseMnemonic = False
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft
         lblTitle.Name = "lblTitle"
-        lblTitle.Size = New Size(304, 30)
+        lblTitle.Size = New Size(625, 37)
         lblTitle.TabIndex = 0
         lblTitle.Text = "SALES REPORTS & ANALYTICS"
         ' 
         ' btnBack
         ' 
-        btnBack.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnBack.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnBack.FlatAppearance.BorderSize = 2
-        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnBack.BackColor = Color.FromArgb(20, 20, 23)
+        btnBack.FlatAppearance.BorderColor = Color.WhiteSmoke
+        btnBack.FlatAppearance.BorderSize = 0
+        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
+        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
         btnBack.FlatStyle = FlatStyle.Flat
-        btnBack.Font = New Font("Segoe UI", 9.5F, FontStyle.Bold)
-        btnBack.ForeColor = Color.White
+        btnBack.Font = New Font("Arial", 9.5F, FontStyle.Bold Or FontStyle.Italic)
+        btnBack.ForeColor = Color.WhiteSmoke
         btnBack.Location = New Point(795, 14)
         btnBack.Name = "btnBack"
         btnBack.Size = New Size(120, 34)
@@ -73,7 +77,7 @@ Partial Class FPsalesreport
         ' 
         ' pnlCard1
         ' 
-        pnlCard1.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        pnlCard1.BackColor = Color.FromArgb(39, 39, 44)
         pnlCard1.BorderStyle = BorderStyle.FixedSingle
         pnlCard1.Controls.Add(lblTotalRevenue)
         pnlCard1.Controls.Add(lblRevTitle)
@@ -85,8 +89,8 @@ Partial Class FPsalesreport
         ' lblTotalRevenue
         ' 
         lblTotalRevenue.AutoSize = True
-        lblTotalRevenue.Font = New Font("Segoe UI", 14.0F, FontStyle.Bold)
-        lblTotalRevenue.ForeColor = Color.LimeGreen
+        lblTotalRevenue.Font = New Font("Arial", 14.0F, FontStyle.Bold Or FontStyle.Italic)
+        lblTotalRevenue.ForeColor = Color.WhiteSmoke
         lblTotalRevenue.Location = New Point(12, 32)
         lblTotalRevenue.Name = "lblTotalRevenue"
         lblTotalRevenue.Size = New Size(62, 25)
@@ -97,7 +101,7 @@ Partial Class FPsalesreport
         ' 
         lblRevTitle.AutoSize = True
         lblRevTitle.Font = New Font("Segoe UI", 8.5F, FontStyle.Bold)
-        lblRevTitle.ForeColor = Color.DarkGray
+        lblRevTitle.ForeColor = Color.WhiteSmoke
         lblRevTitle.Location = New Point(12, 12)
         lblRevTitle.Name = "lblRevTitle"
         lblRevTitle.Size = New Size(98, 15)
@@ -106,7 +110,7 @@ Partial Class FPsalesreport
         ' 
         ' pnlCard2
         ' 
-        pnlCard2.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        pnlCard2.BackColor = Color.FromArgb(39, 39, 44)
         pnlCard2.BorderStyle = BorderStyle.FixedSingle
         pnlCard2.Controls.Add(lblTotalTxn)
         pnlCard2.Controls.Add(lblTxnTitle)
@@ -118,8 +122,8 @@ Partial Class FPsalesreport
         ' lblTotalTxn
         ' 
         lblTotalTxn.AutoSize = True
-        lblTotalTxn.Font = New Font("Segoe UI", 14.0F, FontStyle.Bold)
-        lblTotalTxn.ForeColor = Color.White
+        lblTotalTxn.Font = New Font("Arial", 14.0F, FontStyle.Bold Or FontStyle.Italic)
+        lblTotalTxn.ForeColor = Color.WhiteSmoke
         lblTotalTxn.Location = New Point(12, 32)
         lblTotalTxn.Name = "lblTotalTxn"
         lblTotalTxn.Size = New Size(23, 25)
@@ -130,7 +134,7 @@ Partial Class FPsalesreport
         ' 
         lblTxnTitle.AutoSize = True
         lblTxnTitle.Font = New Font("Segoe UI", 8.5F, FontStyle.Bold)
-        lblTxnTitle.ForeColor = Color.DarkGray
+        lblTxnTitle.ForeColor = Color.WhiteSmoke
         lblTxnTitle.Location = New Point(12, 12)
         lblTxnTitle.Name = "lblTxnTitle"
         lblTxnTitle.Size = New Size(136, 15)
@@ -139,7 +143,7 @@ Partial Class FPsalesreport
         ' 
         ' pnlCard3
         ' 
-        pnlCard3.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        pnlCard3.BackColor = Color.FromArgb(39, 39, 44)
         pnlCard3.BorderStyle = BorderStyle.FixedSingle
         pnlCard3.Controls.Add(lblAvgTicket)
         pnlCard3.Controls.Add(lblAvgTitle)
@@ -151,8 +155,8 @@ Partial Class FPsalesreport
         ' lblAvgTicket
         ' 
         lblAvgTicket.AutoSize = True
-        lblAvgTicket.Font = New Font("Segoe UI", 14.0F, FontStyle.Bold)
-        lblAvgTicket.ForeColor = Color.Cyan
+        lblAvgTicket.Font = New Font("Arial", 14.0F, FontStyle.Bold Or FontStyle.Italic)
+        lblAvgTicket.ForeColor = Color.WhiteSmoke
         lblAvgTicket.Location = New Point(12, 32)
         lblAvgTicket.Name = "lblAvgTicket"
         lblAvgTicket.Size = New Size(62, 25)
@@ -163,7 +167,7 @@ Partial Class FPsalesreport
         ' 
         lblAvgTitle.AutoSize = True
         lblAvgTitle.Font = New Font("Segoe UI", 8.5F, FontStyle.Bold)
-        lblAvgTitle.ForeColor = Color.DarkGray
+        lblAvgTitle.ForeColor = Color.WhiteSmoke
         lblAvgTitle.Location = New Point(12, 12)
         lblAvgTitle.Name = "lblAvgTitle"
         lblAvgTitle.Size = New Size(129, 15)
@@ -172,7 +176,7 @@ Partial Class FPsalesreport
         ' 
         ' pnlGridContainer
         ' 
-        pnlGridContainer.BackColor = Color.FromArgb(CByte(35), CByte(35), CByte(35))
+        pnlGridContainer.BackColor = Color.FromArgb(39, 39, 44)
         pnlGridContainer.BorderStyle = BorderStyle.FixedSingle
         pnlGridContainer.Controls.Add(btnExport)
         pnlGridContainer.Controls.Add(dgvSales)
@@ -186,14 +190,14 @@ Partial Class FPsalesreport
         ' 
         ' btnExport
         ' 
-        btnExport.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnExport.FlatAppearance.BorderColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        btnExport.FlatAppearance.BorderSize = 2
-        btnExport.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
-        btnExport.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+        btnExport.BackColor = Color.FromArgb(184, 12, 36)
+        btnExport.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnExport.FlatAppearance.BorderSize = 0
+        btnExport.FlatAppearance.MouseDownBackColor = Color.FromArgb(137, 9, 29)
+        btnExport.FlatAppearance.MouseOverBackColor = Color.FromArgb(137, 9, 29)
         btnExport.FlatStyle = FlatStyle.Flat
-        btnExport.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-        btnExport.ForeColor = Color.White
+        btnExport.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
+        btnExport.ForeColor = Color.WhiteSmoke
         btnExport.Location = New Point(15, 278)
         btnExport.Name = "btnExport"
         btnExport.Size = New Size(180, 35)
@@ -206,27 +210,27 @@ Partial Class FPsalesreport
         dgvSales.AllowUserToAddRows = False
         dgvSales.AllowUserToDeleteRows = False
         dgvSales.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        dgvSales.BackgroundColor = Color.FromArgb(CByte(25), CByte(25), CByte(25))
+        dgvSales.BackgroundColor = Color.FromArgb(39, 39, 44)
         dgvSales.BorderStyle = BorderStyle.None
         DataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(45), CByte(45), CByte(45))
+        DataGridViewCellStyle1.BackColor = Color.FromArgb(184, 12, 36)
         DataGridViewCellStyle1.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-        DataGridViewCellStyle1.ForeColor = Color.White
-        DataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        DataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText
+        DataGridViewCellStyle1.ForeColor = Color.WhiteSmoke
+        DataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(184, 12, 36)
+        DataGridViewCellStyle1.SelectionForeColor = Color.White
         dgvSales.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         dgvSales.ColumnHeadersHeight = 32
         dgvSales.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle2.BackColor = Color.FromArgb(CByte(30), CByte(30), CByte(30))
+        DataGridViewCellStyle2.BackColor = Color.WhiteSmoke
         DataGridViewCellStyle2.Font = New Font("Segoe UI", 9.0F)
-        DataGridViewCellStyle2.ForeColor = Color.White
-        DataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(CByte(190), CByte(20), CByte(20))
-        DataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText
+        DataGridViewCellStyle2.ForeColor = Color.FromArgb(20, 20, 23)
+        DataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(184, 12, 36)
+        DataGridViewCellStyle2.SelectionForeColor = Color.White
         DataGridViewCellStyle2.WrapMode = DataGridViewTriState.False
         dgvSales.DefaultCellStyle = DataGridViewCellStyle2
         dgvSales.EnableHeadersVisualStyles = False
-        dgvSales.GridColor = Color.FromArgb(CByte(50), CByte(50), CByte(50))
+        dgvSales.GridColor = Color.LightGray
         dgvSales.Location = New Point(15, 45)
         dgvSales.MultiSelect = False
         dgvSales.Name = "dgvSales"
@@ -239,10 +243,10 @@ Partial Class FPsalesreport
         ' 
         ' txtSearch
         ' 
-        txtSearch.BackColor = Color.FromArgb(CByte(22), CByte(22), CByte(22))
+        txtSearch.BackColor = Color.WhiteSmoke
         txtSearch.BorderStyle = BorderStyle.FixedSingle
         txtSearch.Font = New Font("Segoe UI", 9.0F)
-        txtSearch.ForeColor = Color.White
+        txtSearch.ForeColor = Color.FromArgb(20, 20, 23)
         txtSearch.Location = New Point(655, 11)
         txtSearch.Name = "txtSearch"
         txtSearch.Size = New Size(215, 23)
@@ -252,7 +256,7 @@ Partial Class FPsalesreport
         ' 
         lblSearch.AutoSize = True
         lblSearch.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-        lblSearch.ForeColor = Color.DarkGray
+        lblSearch.ForeColor = Color.WhiteSmoke
         lblSearch.Location = New Point(600, 14)
         lblSearch.Name = "lblSearch"
         lblSearch.Size = New Size(48, 15)
@@ -262,9 +266,11 @@ Partial Class FPsalesreport
         ' lblGridHeader
         ' 
         lblGridHeader.AutoSize = True
-        lblGridHeader.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
-        lblGridHeader.ForeColor = Color.FromArgb(CByte(220), CByte(40), CByte(40))
+        lblGridHeader.Font = New Font("Arial", 11.0F, FontStyle.Bold Or FontStyle.Italic)
+        lblGridHeader.ForeColor = Color.WhiteSmoke
         lblGridHeader.Location = New Point(15, 12)
+        lblGridHeader.Padding = New Padding(7, 0, 7, 0)
+        lblGridHeader.BackColor = Color.FromArgb(184, 12, 36)
         lblGridHeader.Name = "lblGridHeader"
         lblGridHeader.Size = New Size(158, 20)
         lblGridHeader.TabIndex = 0
@@ -274,7 +280,7 @@ Partial Class FPsalesreport
         ' 
         AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.Silver
+        BackColor = Color.FromArgb(20, 20, 23)
         ClientSize = New Size(940, 500)
         Controls.Add(pnlGridContainer)
         Controls.Add(pnlCard3)

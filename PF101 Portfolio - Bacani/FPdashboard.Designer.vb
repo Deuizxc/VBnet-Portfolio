@@ -27,14 +27,14 @@ Partial Class FPdashboard
         ' 
         ' btnKiosk
         ' 
-        btnKiosk.BackColor = Color.Maroon
+        btnKiosk.BackColor = Color.FromArgb(184, 12, 36)
         btnKiosk.Cursor = Cursors.Hand
-        btnKiosk.FlatAppearance.BorderColor = Color.Maroon
-        btnKiosk.FlatAppearance.MouseDownBackColor = Color.DarkRed
-        btnKiosk.FlatAppearance.MouseOverBackColor = Color.Firebrick
+        btnKiosk.FlatAppearance.BorderColor = Color.Black
+        btnKiosk.FlatAppearance.MouseDownBackColor = Color.FromArgb(125, 8, 26)
+        btnKiosk.FlatAppearance.MouseOverBackColor = Color.FromArgb(210, 18, 45)
         btnKiosk.FlatStyle = FlatStyle.Flat
         btnKiosk.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
-        btnKiosk.ForeColor = Color.Cornsilk
+        btnKiosk.ForeColor = Color.White
         btnKiosk.ImageAlign = ContentAlignment.MiddleLeft
         btnKiosk.Location = New Point(362, 126)
         btnKiosk.MenuSymbol = "▶"
@@ -49,14 +49,14 @@ Partial Class FPdashboard
         ' 
         ' btnInventory
         ' 
-        btnInventory.BackColor = Color.Cornsilk
+        btnInventory.BackColor = Color.FromArgb(20, 20, 23)
         btnInventory.Cursor = Cursors.Hand
-        btnInventory.FlatAppearance.BorderColor = Color.Maroon
-        btnInventory.FlatAppearance.MouseDownBackColor = Color.Wheat
-        btnInventory.FlatAppearance.MouseOverBackColor = Color.BlanchedAlmond
+        btnInventory.FlatAppearance.BorderColor = Color.White
+        btnInventory.FlatAppearance.MouseDownBackColor = Color.Black
+        btnInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
         btnInventory.FlatStyle = FlatStyle.Flat
         btnInventory.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
-        btnInventory.ForeColor = Color.Maroon
+        btnInventory.ForeColor = Color.White
         btnInventory.ImageAlign = ContentAlignment.MiddleLeft
         btnInventory.Location = New Point(412, 301)
         btnInventory.MenuSymbol = "▣"
@@ -71,14 +71,14 @@ Partial Class FPdashboard
         ' 
         ' btnOrders
         ' 
-        btnOrders.BackColor = Color.Cornsilk
+        btnOrders.BackColor = Color.FromArgb(20, 20, 23)
         btnOrders.Cursor = Cursors.Hand
-        btnOrders.FlatAppearance.BorderColor = Color.Maroon
-        btnOrders.FlatAppearance.MouseDownBackColor = Color.Wheat
-        btnOrders.FlatAppearance.MouseOverBackColor = Color.BlanchedAlmond
+        btnOrders.FlatAppearance.BorderColor = Color.White
+        btnOrders.FlatAppearance.MouseDownBackColor = Color.Black
+        btnOrders.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
         btnOrders.FlatStyle = FlatStyle.Flat
         btnOrders.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
-        btnOrders.ForeColor = Color.Maroon
+        btnOrders.ForeColor = Color.White
         btnOrders.ImageAlign = ContentAlignment.MiddleLeft
         btnOrders.Location = New Point(362, 185)
         btnOrders.MenuSymbol = "☷"
@@ -93,14 +93,14 @@ Partial Class FPdashboard
         ' 
         ' btnReports
         ' 
-        btnReports.BackColor = Color.Cornsilk
+        btnReports.BackColor = Color.FromArgb(20, 20, 23)
         btnReports.Cursor = Cursors.Hand
-        btnReports.FlatAppearance.BorderColor = Color.Maroon
-        btnReports.FlatAppearance.MouseDownBackColor = Color.Wheat
-        btnReports.FlatAppearance.MouseOverBackColor = Color.BlanchedAlmond
+        btnReports.FlatAppearance.BorderColor = Color.White
+        btnReports.FlatAppearance.MouseDownBackColor = Color.Black
+        btnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
         btnReports.FlatStyle = FlatStyle.Flat
         btnReports.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
-        btnReports.ForeColor = Color.Maroon
+        btnReports.ForeColor = Color.White
         btnReports.ImageAlign = ContentAlignment.MiddleLeft
         btnReports.Location = New Point(412, 358)
         btnReports.MenuSymbol = "▥"
@@ -115,15 +115,15 @@ Partial Class FPdashboard
         ' 
         ' Button1
         ' 
-        Button1.BackColor = Color.Maroon
+        Button1.BackColor = Color.FromArgb(20, 20, 23)
         Button1.Cursor = Cursors.Hand
-        Button1.FlatAppearance.BorderColor = Color.Cornsilk
+        Button1.FlatAppearance.BorderColor = Color.White
         Button1.FlatAppearance.BorderSize = 2
-        Button1.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(90), CByte(0), CByte(0))
-        Button1.FlatAppearance.MouseOverBackColor = Color.Firebrick
+        Button1.FlatAppearance.MouseDownBackColor = Color.Black
+        Button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
         Button1.FlatStyle = FlatStyle.Flat
         Button1.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
-        Button1.ForeColor = Color.Cornsilk
+        Button1.ForeColor = Color.White
         Button1.Location = New Point(12, 12)
         Button1.Name = "Button1"
         Button1.Size = New Size(72, 36)
