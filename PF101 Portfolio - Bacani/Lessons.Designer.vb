@@ -69,7 +69,7 @@ Partial Class Lessons
         FlowLayoutPanel1.FlowDirection = FlowDirection.TopDown
         FlowLayoutPanel1.Location = New Point(3, 3)
         FlowLayoutPanel1.Name = "FlowLayoutPanel1"
-        FlowLayoutPanel1.Size = New Size(296, 402)
+        FlowLayoutPanel1.Size = New Size(485, 402)
         FlowLayoutPanel1.TabIndex = 1
         FlowLayoutPanel1.WrapContents = False
         ' 
