@@ -1,0 +1,16 @@
+Phantom Kiosk - MySQL submission
+
+In your existing Visual Studio project
+1. Back up the existing KioskDatabase.vb and FPdashboard.vb outside the project. Replace their contents with the two VB files supplied here. Keep FPdashboard.Designer.vb and the form resources.
+2. In Manage NuGet Packages for the VB project, install MySql.Data (Oracle) in a version compatible with your target framework. Restore packages and rebuild.
+3. Add phantom_kiosk.sql to the VB project using Add > Existing Item. Select the SQL file and set its Build Action to Embedded Resource. Also keep a separate copy of the SQL file beside the submission for manual setup.
+4. Use FPdashboard as the startup form. The Orders view selector expects Active first and History second. Publish the app for the professor's Windows architecture and include the full published folder with dependencies.
+
+On the professor's PC
+Start the MySQL Server service or use a reachable MySQL server. Open Phantom Kiosk, enter the server address, port, MySQL account and password, and click Connect. Use localhost and 3306 for a typical local installation. The password stays in memory for this run. The account needs permission to create the phantom_kiosk database and its tables during first setup. For daily use it needs SELECT, INSERT and UPDATE on the initialized database.
+
+Manual fallback
+In MySQL Workbench connect to the same server with an account allowed to create the database and tables. Use File > Open SQL Script, choose phantom_kiosk.sql and execute the entire script. Refresh Schemas. Reopen the kiosk and connect to the same server with a permitted account. An administrator can also create phantom_kiosk ahead of time and run the script starting at USE phantom_kiosk. The script is intended for a fresh schema or one created by this kit. It creates ten sample menu items and starts with no orders. It does not import existing SQLite data, sales or product images.
+
+Before submission
+Use a separate test MySQL instance. Confirm that the menu loads after automatic setup. Place an order, verify stock decreases, cancel the unpaid order and verify stock returns. Place another order, mark it paid, advance through Preparing and Ready to Completed, then check the sales report. Archive completed orders and confirm the sale stays in the report. Restart and confirm changes persist. On a second fresh instance, import the script manually and repeat the login. Keep the SQL file in the submitted folder.

@@ -1,21 +1,17 @@
-﻿Imports System
+Option Strict On
+Imports System
 Imports System.Collections.Generic
-Imports System.Globalization
 Imports System.IO
-Imports Microsoft.Data.Sqlite
+Imports System.Linq
+Imports System.Windows.Forms
+Imports MySql.Data.MySqlClient
 
 Friend Module KioskDatabase
-    Private ReadOnly DbPath As String =
-    Path.Combine(AppContext.BaseDirectory, "phantom-kiosk.db")
     Friend Const PayAtCounter As String = "Pay at Counter"
-    Private ReadOnly SetupLock As New Object()
-    Private Initialized As Boolean
-
+    Private sessionConnection As String
     Friend Enum OrderQueueView
         Active
         History
-        Archived
-        All
     End Enum
 
     Friend NotInheritable Class ProductRecord
@@ -40,8 +36,8 @@ Friend Module KioskDatabase
         Public Property PlacedAt As Date
         Public Property CompletedAt As Date?
         Public Property Status As String
-        Public Property PaymentStatus As String
         Public Property PaymentMethod As String
+        Public Property PaymentStatus As String
         Public Property DiningOption As String
         Public Property Total As Decimal
         Public ReadOnly Property Items As New List(Of OrderLine)()
@@ -60,403 +56,228 @@ Friend Module KioskDatabase
         End Sub
     End Class
 
-    Private Function OpenDatabase() As SqliteConnection
-        SyncLock SetupLock
-            Dim connection As New SqliteConnection(
-                New SqliteConnectionStringBuilder With {
-                    .DataSource = DbPath,
-                    .ForeignKeys = True
-                }.ToString())
-
-            Try
-                Directory.CreateDirectory(Path.GetDirectoryName(DbPath))
-                connection.Open()
-                If Not Initialized Then
-                    InitializeDatabase(connection)
-                    Initialized = True
-                End If
-                Return connection
-            Catch
-                connection.Dispose()
-                Throw
-            End Try
-        End SyncLock
+    Friend Function ConnectAtStartup(owner As Form) As Boolean
+        If sessionConnection IsNot Nothing Then Return True
+        Using dialog As New Form With {.Text = "Connect to MySQL", .Width = 350, .Height = 255,
+                .StartPosition = FormStartPosition.CenterParent, .FormBorderStyle = FormBorderStyle.FixedDialog,
+                .MinimizeBox = False, .MaximizeBox = False}
+            Dim labels = {"Server", "Port", "Username", "Password"}
+            Dim defaults = {"localhost", "3306", "", ""}
+            Dim fields(3) As TextBox
+            For i As Integer = 0 To 3
+                dialog.Controls.Add(New Label With {.Text = labels(i), .Left = 12, .Top = 20 + 36 * i})
+                fields(i) = New TextBox With {.Text = defaults(i), .Left = 115, .Top = 16 + 36 * i, .Width = 190}
+                dialog.Controls.Add(fields(i))
+            Next
+            fields(3).UseSystemPasswordChar = True
+            Dim connect As New Button With {.Text = "Connect", .Left = 215, .Top = 166, .Width = 90,
+                .DialogResult = DialogResult.OK}
+            dialog.Controls.Add(connect)
+            dialog.AcceptButton = connect
+            While dialog.ShowDialog(owner) = DialogResult.OK
+                Try
+                    Dim settings As New MySqlConnectionStringBuilder With {
+                        .Server = fields(0).Text.Trim(), .Port = UInteger.Parse(fields(1).Text),
+                        .UserID = fields(2).Text.Trim(), .Password = fields(3).Text,
+                        .Database = "phantom_kiosk", .AllowUserVariables = True}
+                    Using connection As New MySqlConnection(settings.ConnectionString)
+                        Try
+                            connection.Open()
+                        Catch ex As MySqlException When ex.Number = 1049
+                            Dim serverSettings As New MySqlConnectionStringBuilder(settings.ConnectionString)
+                            serverSettings.Database = ""
+                            Using server As New MySqlConnection(serverSettings.ConnectionString)
+                                server.Open()
+                                RunSetup(server)
+                            End Using
+                            connection.Open()
+                        End Try
+                        Dim version As Object
+                        Try
+                            Using check As New MySqlCommand("SELECT version_no FROM kiosk_setup WHERE version_no=1", connection)
+                                version = check.ExecuteScalar()
+                            End Using
+                        Catch ex As MySqlException When ex.Number = 1146
+                            version = Nothing
+                        End Try
+                        If version Is Nothing Then RunSetup(connection)
+                    End Using
+                    sessionConnection = settings.ConnectionString
+                    Return True
+                Catch ex As Exception
+                    ShowDatabaseError(owner, "Check your MySQL login and that the server is running. If setup permission is denied, ask the database administrator to import phantom_kiosk.sql.", ex)
+                End Try
+            End While
+        End Using
+        Return False
     End Function
 
-    Private Sub InitializeDatabase(connection As SqliteConnection)
-        Using transaction = connection.BeginTransaction()
-            Dim schemaVersion As Integer
-            Using command = CreateCommand(connection, transaction, "PRAGMA user_version")
-                schemaVersion = Convert.ToInt32(command.ExecuteScalar())
-            End Using
-
-            If schemaVersion = 1 Then
-                Using command = CreateCommand(connection, transaction,
-                    "UPDATE Products SET Category = 'Meals' WHERE Category = 'Favorites';
-                     PRAGMA user_version = 2;")
+    Private Sub RunSetup(connection As MySqlConnection)
+        Dim asm = GetType(ProductRecord).Assembly
+        Dim resource = asm.GetManifestResourceNames().SingleOrDefault(Function(n) n.EndsWith("phantom_kiosk.sql", StringComparison.OrdinalIgnoreCase))
+        If resource Is Nothing Then Throw New IOException("Set phantom_kiosk.sql to Embedded Resource in the VB project.")
+        Using reader As New StreamReader(asm.GetManifestResourceStream(resource))
+            For Each statement In reader.ReadToEnd().Split(";"c)
+                If String.IsNullOrWhiteSpace(statement) Then Continue For
+                ' An existing database only needs table and starter-menu setup.
+                If connection.Database = "phantom_kiosk" AndAlso statement.TrimStart().StartsWith("CREATE DATABASE") Then Continue For
+                Using command As New MySqlCommand(statement, connection)
                     command.ExecuteNonQuery()
                 End Using
-            End If
-
-            If schemaVersion = 1 OrElse schemaVersion = 2 Then
-                Using command = CreateCommand(connection, transaction,
-                    "ALTER TABLE Orders ADD COLUMN PaymentMethod TEXT CHECK (PaymentMethod IS NULL OR PaymentMethod = 'Pay at Counter');
-                     ALTER TABLE Orders ADD COLUMN PaymentStatus TEXT NOT NULL DEFAULT 'Not recorded'
-                         CHECK (PaymentStatus IN ('Not recorded','Unpaid','Paid'));
-                     ALTER TABLE Orders ADD COLUMN DiningOption TEXT CHECK (DiningOption IS NULL OR DiningOption IN ('Dine In','Takeout'));
-                     ALTER TABLE Orders ADD COLUMN CancelledAt TEXT;
-                     UPDATE Orders SET PaymentStatus = 'Unpaid' WHERE Status = 'New';")
-                    command.ExecuteNonQuery()
-                End Using
-            End If
-
-            If schemaVersion >= 1 AndAlso schemaVersion <= 3 Then
-                Using command = CreateCommand(connection, transaction,
-                    "ALTER TABLE Orders ADD COLUMN ArchivedAt TEXT;
-                     PRAGMA user_version = 4;")
-                    command.ExecuteNonQuery()
-                End Using
-            ElseIf schemaVersion <> 0 AndAlso schemaVersion <> 4 Then
-                Throw New InvalidOperationException("This database was created by a newer version of Phantom Kiosk.")
-            End If
-
-            If schemaVersion <> 0 Then
-                transaction.Commit()
-                Return
-            End If
-
-            Using command = CreateCommand(connection, transaction,
-                "CREATE TABLE Products (
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    Name TEXT NOT NULL CHECK (length(trim(Name)) > 0),
-                    Category TEXT NOT NULL CHECK (Category IN ('Meals','Drinks','Desserts')),
-                    Description TEXT NOT NULL DEFAULT '',
-                    PriceCents INTEGER NOT NULL CHECK (PriceCents >= 0),
-                    Stock INTEGER NOT NULL CHECK (Stock >= 0),
-                    Photo BLOB,
-                    Active INTEGER NOT NULL DEFAULT 1 CHECK (Active IN (0,1))
-                );
-                CREATE TABLE Orders (
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    PlacedAt TEXT NOT NULL,
-                    CompletedAt TEXT,
-                    Status TEXT NOT NULL DEFAULT 'New' CHECK (Status IN ('New','Preparing','Ready','Completed')),
-                    SubtotalCents INTEGER NOT NULL CHECK (SubtotalCents >= 0),
-                    TaxCents INTEGER NOT NULL CHECK (TaxCents >= 0),
-                    PaymentMethod TEXT CHECK (PaymentMethod IS NULL OR PaymentMethod = 'Pay at Counter'),
-                    PaymentStatus TEXT NOT NULL DEFAULT 'Not recorded' CHECK (PaymentStatus IN ('Not recorded','Unpaid','Paid')),
-                    DiningOption TEXT CHECK (DiningOption IS NULL OR DiningOption IN ('Dine In','Takeout')),
-                    CancelledAt TEXT,
-                    ArchivedAt TEXT
-                );
-                CREATE TABLE OrderItems (
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    OrderId INTEGER NOT NULL REFERENCES Orders(Id),
-                    ProductId INTEGER NOT NULL REFERENCES Products(Id),
-                    ProductName TEXT NOT NULL,
-                    UnitPriceCents INTEGER NOT NULL CHECK (UnitPriceCents >= 0),
-                    Quantity INTEGER NOT NULL CHECK (Quantity > 0)
-                );
-                CREATE INDEX IX_OrderItems_OrderId ON OrderItems(OrderId);
-
-                INSERT INTO Products (Name, Category, Description, PriceCents, Stock) VALUES
-                    ('Big Mac Meal', 'Meals', 'Signature Burger', 19900, 50),
-                    ('2-pc Chicken Joy', 'Meals', 'Crispy & Juicy', 14900, 45),
-                    ('Large Fries', 'Meals', 'Golden & Salted', 7500, 120),
-                    ('Coca-Cola Float', 'Drinks', 'Icy Refreshment', 5500, 60),
-                    ('Cheeseburger', 'Meals', 'Classic Cheese', 8900, 50),
-                    ('Bacon Burger', 'Meals', 'Smoky Bacon', 13900, 50),
-                    ('Lemon Iced Tea', 'Drinks', 'Fresh Brew', 6900, 60),
-                    ('Mango Shake', 'Drinks', 'Real Fruit', 8900, 60),
-                    ('Sundae Cone', 'Desserts', 'Vanilla Soft Serve', 3500, 90),
-                    ('Apple Pie', 'Desserts', 'Crisp & Warm', 5000, 90);
-
-                PRAGMA user_version = 4;")
-                command.ExecuteNonQuery()
-            End Using
-            transaction.Commit()
+            Next
         End Using
     End Sub
 
-    Friend Function GetProducts(Optional category As String = Nothing) As List(Of ProductRecord)
-        Dim products As New List(Of ProductRecord)()
-
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            command.CommandText =
-                "SELECT Id, Name, Category, Description, PriceCents, Stock, Photo
-                 FROM Products
-                 WHERE Active = 1 AND ($category IS NULL OR Category = $category)
-                 ORDER BY Id"
-            command.Parameters.AddWithValue("$category", If(CType(category, Object), DBNull.Value))
-            Using reader = command.ExecuteReader()
-                While reader.Read()
-                    products.Add(New ProductRecord With {
-                        .Id = reader.GetInt64(0),
-                        .Name = reader.GetString(1),
-                        .Category = reader.GetString(2),
-                        .Description = reader.GetString(3),
-                        .Price = reader.GetInt64(4) / 100D,
-                        .Stock = reader.GetInt32(5),
-                        .Photo = If(reader.IsDBNull(6), Nothing, DirectCast(reader.GetValue(6), Byte()))
-                    })
-                End While
-            End Using
-        End Using
-        Return products
+    Private Function OpenDatabase() As MySqlConnection
+        If sessionConnection Is Nothing Then Throw New InvalidOperationException("Open the dashboard and connect to MySQL first.")
+        Dim connection As New MySqlConnection(sessionConnection)
+        Try
+            connection.Open()
+            Return connection
+        Catch
+            connection.Dispose()
+            Throw
+        End Try
     End Function
 
-    Friend Sub SaveProduct(product As ProductRecord, previousStock As Integer)
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            If product.Id = 0 Then
-                command.CommandText =
-                    "INSERT INTO Products (Name, Category, PriceCents, Stock, Photo)
-                     VALUES ($name, $category, $price, $stock, $photo)"
-            Else
-                command.CommandText =
-                    "UPDATE Products SET Name = $name, Category = $category, PriceCents = $price,
-                                         Stock = $stock, Photo = $photo
-                     WHERE Id = $id AND Active = 1 AND Stock = $previousStock"
-                command.Parameters.AddWithValue("$id", product.Id)
-                command.Parameters.AddWithValue("$previousStock", previousStock)
-            End If
+    Private Function Sql(connection As MySqlConnection, tx As MySqlTransaction, query As String, ParamArray values As Object()) As MySqlCommand
+        Dim command As New MySqlCommand(query, connection, tx)
+        For i As Integer = 0 To values.Length - 1
+            command.Parameters.AddWithValue("@p" & i.ToString(), If(values(i), DBNull.Value))
+        Next
+        Return command
+    End Function
 
-            command.Parameters.AddWithValue("$name", product.Name)
-            command.Parameters.AddWithValue("$category", product.Category)
-            command.Parameters.AddWithValue("$price", ToCents(product.Price))
-            command.Parameters.AddWithValue("$stock", product.Stock)
-            command.Parameters.Add("$photo", SqliteType.Blob).Value = If(CType(product.Photo, Object), DBNull.Value)
-            If command.ExecuteNonQuery() = 0 Then
-                Throw New InvalidOperationException("This product or its stock changed. Reopen Inventory and try again.")
-            End If
-        End Using
-    End Sub
-
-    Friend Sub RemoveProduct(productId As Long)
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            command.CommandText = "UPDATE Products SET Active = 0 WHERE Id = $id"
-            command.Parameters.AddWithValue("$id", productId)
-            command.ExecuteNonQuery()
-        End Using
+    Friend Sub ShowDatabaseError(owner As Form, message As String, ex As Exception)
+        MessageBox.Show(owner, message & Environment.NewLine & ex.Message, "Phantom Kiosk", MessageBoxButtons.OK, MessageBoxIcon.Warning)
     End Sub
 
     Friend Function CalculateTax(subtotal As Decimal) As Decimal
         Return Math.Round(subtotal * 0.12D, 2, MidpointRounding.AwayFromZero)
     End Function
 
+    Friend Function GetProducts(Optional category As String = "") As List(Of ProductRecord)
+        Dim products As New List(Of ProductRecord)
+        Using db = OpenDatabase(), cmd = Sql(db, Nothing,
+                "SELECT id,name,category,description,price,stock,photo FROM products WHERE active=1 AND (@p0='' OR category=@p0) ORDER BY id", category),
+                r = cmd.ExecuteReader()
+            While r.Read()
+                products.Add(New ProductRecord With {.Id = r.GetInt64(0), .Name = r.GetString(1), .Category = r.GetString(2),
+                    .Description = r.GetString(3), .Price = r.GetDecimal(4), .Stock = r.GetInt32(5),
+                    .Photo = If(r.IsDBNull(6), Nothing, DirectCast(r.GetValue(6), Byte()))})
+            End While
+        End Using
+        Return products
+    End Function
+
+    Friend Sub SaveProduct(product As ProductRecord, expectedStock As Integer)
+        Using db = OpenDatabase()
+            If product.Id = 0 Then
+                Using cmd = Sql(db, Nothing, "INSERT INTO products(name,category,price,stock,photo) VALUES(@p0,@p1,@p2,@p3,@p4)",
+                        product.Name, product.Category, product.Price, product.Stock, product.Photo)
+                    cmd.ExecuteNonQuery()
+                End Using
+            Else
+                Using cmd = Sql(db, Nothing, "UPDATE products SET name=@p0,category=@p1,price=@p2,stock=@p3,photo=@p4 WHERE id=@p5 AND stock=@p6 AND active=1",
+                        product.Name, product.Category, product.Price, product.Stock, product.Photo, product.Id, expectedStock)
+                    If cmd.ExecuteNonQuery() <> 1 Then Throw New InvalidOperationException("Stock changed. Reload the inventory before saving.")
+                End Using
+            End If
+        End Using
+    End Sub
+
+    Friend Sub RemoveProduct(id As Long)
+        Using db = OpenDatabase(), cmd = Sql(db, Nothing, "UPDATE products SET active=0 WHERE id=@p0", id)
+            cmd.ExecuteNonQuery()
+        End Using
+    End Sub
+
     Friend Function PlaceOrder(items As List(Of OrderLine), paymentMethod As String, diningOption As String) As String
-        If items.Count = 0 Then Throw New ArgumentException("The cart is empty.")
-        If paymentMethod <> PayAtCounter Then Throw New ArgumentException("Choose Pay at Counter.")
-        If diningOption <> "Dine In" AndAlso diningOption <> "Takeout" Then
-            Throw New ArgumentException("Choose Dine In or Takeout.")
-        End If
-
-        Using connection = OpenDatabase(),
-              transaction = connection.BeginTransaction()
-            Dim subtotalCents As Long = 0
-            Dim savedNames As New List(Of String)()
-
-            For Each item In items
-                If item.Quantity <= 0 Then Throw New ArgumentException("Order quantity must be positive.")
-                Dim priceCents = ToCents(item.UnitPrice)
-
-                Using command = CreateCommand(connection, transaction,
-                    "UPDATE Products SET Stock = Stock - $qty
-                     WHERE Id = $id AND Active = 1 AND Stock >= $qty AND PriceCents = $price")
-                    command.Parameters.AddWithValue("$qty", item.Quantity)
-                    command.Parameters.AddWithValue("$id", item.ProductId)
-                    command.Parameters.AddWithValue("$price", priceCents)
-                    If command.ExecuteNonQuery() <> 1 Then
-                        Throw New OrderUnavailableException(
-                            $"{item.ProductName} changed price or is unavailable in that quantity. Remove it and select it again.")
-                    End If
-                End Using
-
-                Using command = CreateCommand(connection, transaction, "SELECT Name FROM Products WHERE Id = $id")
-                    command.Parameters.AddWithValue("$id", item.ProductId)
-                    savedNames.Add(CStr(command.ExecuteScalar()))
-                End Using
-                subtotalCents += priceCents * item.Quantity
-            Next
-
+        If items.Count = 0 Then Throw New OrderUnavailableException("Your cart is empty.")
+        Dim subtotal = items.Sum(Function(line) line.UnitPrice * line.Quantity)
+        Using db = OpenDatabase(), tx = db.BeginTransaction()
             Dim orderId As Long
-            Using command = CreateCommand(connection, transaction,
-                "INSERT INTO Orders (PlacedAt, SubtotalCents, TaxCents, PaymentMethod, PaymentStatus, DiningOption)
-                 VALUES ($placedAt, $subtotal, $tax, $method, 'Unpaid', $diningOption)")
-                command.Parameters.AddWithValue("$method", paymentMethod)
-                command.Parameters.AddWithValue("$diningOption", diningOption)
-                command.Parameters.AddWithValue("$placedAt", UtcTimestamp())
-                command.Parameters.AddWithValue("$subtotal", subtotalCents)
-                command.Parameters.AddWithValue("$tax", ToCents(CalculateTax(subtotalCents / 100D)))
-                command.ExecuteNonQuery()
-                command.CommandText = "SELECT last_insert_rowid()"
-                command.Parameters.Clear()
-                orderId = Convert.ToInt64(command.ExecuteScalar())
+            Using cmd = Sql(db, tx, "INSERT INTO orders(payment_method,dining_option,total) VALUES(@p0,@p1,@p2)",
+                    paymentMethod, diningOption, subtotal + CalculateTax(subtotal))
+                cmd.ExecuteNonQuery()
+                orderId = cmd.LastInsertedId
             End Using
-
-            For index As Integer = 0 To items.Count - 1
-                Dim item = items(index)
-                Using command = CreateCommand(connection, transaction,
-                    "INSERT INTO OrderItems (OrderId, ProductId, ProductName, UnitPriceCents, Quantity)
-                     VALUES ($orderId, $productId, $name, $price, $qty)")
-                    command.Parameters.AddWithValue("$orderId", orderId)
-                    command.Parameters.AddWithValue("$productId", item.ProductId)
-                    command.Parameters.AddWithValue("$name", savedNames(index))
-                    command.Parameters.AddWithValue("$price", ToCents(item.UnitPrice))
-                    command.Parameters.AddWithValue("$qty", item.Quantity)
-                    command.ExecuteNonQuery()
+            For Each line In items.OrderBy(Function(entry) entry.ProductId)
+                If line.Quantity < 1 Then Throw New OrderUnavailableException("Invalid quantity.")
+                Using cmd = Sql(db, tx, "UPDATE products SET stock=stock-@p0 WHERE id=@p1 AND stock>=@p0 AND price=@p2 AND active=1",
+                        line.Quantity, line.ProductId, line.UnitPrice)
+                    If cmd.ExecuteNonQuery() <> 1 Then Throw New OrderUnavailableException(line.ProductName & " has changed or has insufficient stock.")
+                End Using
+                Using cmd = Sql(db, tx, "INSERT INTO order_items(order_id,product_id,product_name,unit_price,quantity) VALUES(@p0,@p1,@p2,@p3,@p4)",
+                        orderId, line.ProductId, line.ProductName, line.UnitPrice, line.Quantity)
+                    cmd.ExecuteNonQuery()
                 End Using
             Next
-
-            transaction.Commit()
+            tx.Commit()
             Return $"ORD-{orderId:0000}"
         End Using
     End Function
 
-    Friend Function GetOrders(Optional completedOnly As Boolean = False,
-                              Optional queueView As OrderQueueView = OrderQueueView.All) As List(Of OrderRecord)
-        Dim orders As New List(Of OrderRecord)()
-        Dim order As OrderRecord = Nothing
-
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            command.CommandText =
-                "SELECT o.Id, o.PlacedAt,
-                        CASE WHEN o.CancelledAt IS NOT NULL THEN 'Cancelled' ELSE o.Status END,
-                        o.SubtotalCents + o.TaxCents, o.CompletedAt,
-                        i.ProductId, i.ProductName, i.UnitPriceCents, i.Quantity,
-                        o.PaymentStatus, o.PaymentMethod, o.DiningOption
-                 FROM Orders o INNER JOIN OrderItems i ON o.Id = i.OrderId
-                 WHERE ($completedOnly = 0 OR
-                       (o.Status = 'Completed' AND o.CancelledAt IS NULL AND
-                        o.PaymentStatus IN ('Paid','Not recorded')))
-                   AND ($queueView = 'All'
-                     OR ($queueView = 'Active' AND o.Status <> 'Completed' AND o.CancelledAt IS NULL)
-                     OR ($queueView = 'History' AND o.ArchivedAt IS NULL AND
-                         (o.Status = 'Completed' OR o.CancelledAt IS NOT NULL))
-                     OR ($queueView = 'Archived' AND o.ArchivedAt IS NOT NULL))
-                 ORDER BY o.Id DESC, i.Id"
-            command.Parameters.AddWithValue("$completedOnly", If(completedOnly, 1, 0))
-            command.Parameters.AddWithValue("$queueView", queueView.ToString())
-
-            Using reader = command.ExecuteReader()
-                While reader.Read()
-                    If order Is Nothing OrElse order.Id <> reader.GetInt64(0) Then
-                        order = New OrderRecord With {
-                            .Id = reader.GetInt64(0),
-                            .PlacedAt = ParseTimestamp(reader.GetString(1)),
-                            .Status = reader.GetString(2),
-                            .Total = reader.GetInt64(3) / 100D,
-                            .PaymentStatus = reader.GetString(9),
-                            .PaymentMethod = If(reader.IsDBNull(10), "", reader.GetString(10)),
-                            .DiningOption = If(reader.IsDBNull(11), "", reader.GetString(11))
-                        }
-                        If Not reader.IsDBNull(4) Then order.CompletedAt = ParseTimestamp(reader.GetString(4))
-                        orders.Add(order)
-                    End If
-                    order.Items.Add(New OrderLine With {
-                        .ProductId = reader.GetInt64(5),
-                        .ProductName = reader.GetString(6),
-                        .UnitPrice = reader.GetInt64(7) / 100D,
-                        .Quantity = reader.GetInt32(8)
-                    })
-                End While
-            End Using
+    Friend Function GetOrders(Optional completedOnly As Boolean = False, Optional queueView As OrderQueueView = OrderQueueView.Active) As List(Of OrderRecord)
+        Dim filter As String
+        If completedOnly Then
+            filter = "o.status='Completed'"
+        ElseIf queueView = OrderQueueView.History Then
+            filter = "o.status IN ('Completed','Cancelled') AND o.archived=0"
+        Else
+            filter = "o.status IN ('New','Preparing','Ready')"
+        End If
+        Dim query = "SELECT o.id,o.placed_at,o.completed_at,o.status,o.payment_method,o.payment_status,o.dining_option,o.total,
+                     i.product_id,i.product_name,i.unit_price,i.quantity FROM orders o LEFT JOIN order_items i ON i.order_id=o.id
+                     WHERE " & filter & " ORDER BY o.id DESC,i.id"
+        Dim orders As New List(Of OrderRecord)
+        Dim current As OrderRecord = Nothing
+        Using db = OpenDatabase(), cmd = Sql(db, Nothing, query), r = cmd.ExecuteReader()
+            While r.Read()
+                If current Is Nothing OrElse current.Id <> r.GetInt64(0) Then
+                    current = New OrderRecord With {.Id = r.GetInt64(0), .PlacedAt = r.GetDateTime(1), .Status = r.GetString(3),
+                        .PaymentMethod = r.GetString(4), .PaymentStatus = r.GetString(5), .DiningOption = r.GetString(6), .Total = r.GetDecimal(7)}
+                    If Not r.IsDBNull(2) Then current.CompletedAt = r.GetDateTime(2)
+                    orders.Add(current)
+                End If
+                If Not r.IsDBNull(8) Then current.Items.Add(New OrderLine With {.ProductId = r.GetInt64(8), .ProductName = r.GetString(9),
+                    .UnitPrice = r.GetDecimal(10), .Quantity = r.GetInt32(11)})
+            End While
         End Using
         Return orders
     End Function
 
-    Friend Function ArchiveCompletedOrders() As Integer
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            command.CommandText =
-                "UPDATE Orders SET ArchivedAt = $now
-                 WHERE Status = 'Completed' AND CancelledAt IS NULL AND ArchivedAt IS NULL"
-            command.Parameters.AddWithValue("$now", UtcTimestamp())
-            Return command.ExecuteNonQuery()
+    Friend Function MarkOrderPaid(id As Long) As Boolean
+        Using db = OpenDatabase(), cmd = Sql(db, Nothing, "UPDATE orders SET payment_status='Paid' WHERE id=@p0 AND status='New' AND payment_status='Unpaid'", id)
+            Return cmd.ExecuteNonQuery() = 1
         End Using
     End Function
 
-    Friend Function UpdateOrderStatus(orderId As Long, currentStatus As String, nextStatus As String) As Boolean
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            command.CommandText =
-                "UPDATE Orders SET Status = $next,
-                       CompletedAt = CASE WHEN $next = 'Completed' THEN $now ELSE CompletedAt END
-                 WHERE Id = $id AND Status = $current AND CancelledAt IS NULL
-                   AND PaymentStatus IN ('Paid','Not recorded')
-                   AND (($current = 'New' AND $next = 'Preparing')
-                     OR ($current = 'Preparing' AND $next = 'Ready')
-                     OR ($current = 'Ready' AND $next = 'Completed'))"
-            command.Parameters.AddWithValue("$id", orderId)
-            command.Parameters.AddWithValue("$current", currentStatus)
-            command.Parameters.AddWithValue("$next", nextStatus)
-            command.Parameters.AddWithValue("$now", UtcTimestamp())
-            Return command.ExecuteNonQuery() = 1
+    Friend Function UpdateOrderStatus(id As Long, oldStatus As String, newStatus As String) As Boolean
+        If Not ((oldStatus = "New" AndAlso newStatus = "Preparing") OrElse
+                (oldStatus = "Preparing" AndAlso newStatus = "Ready") OrElse
+                (oldStatus = "Ready" AndAlso newStatus = "Completed")) Then Return False
+        Using db = OpenDatabase(), cmd = Sql(db, Nothing, "UPDATE orders SET status=@p0,completed_at=IF(@p0='Completed',NOW(),NULL) WHERE id=@p1 AND status=@p2 AND payment_status='Paid'", newStatus, id, oldStatus)
+            Return cmd.ExecuteNonQuery() = 1
         End Using
     End Function
 
-    Friend Function MarkOrderPaid(orderId As Long) As Boolean
-        Using connection = OpenDatabase(),
-              command = connection.CreateCommand()
-            command.CommandText =
-                "UPDATE Orders SET PaymentStatus = 'Paid', PaymentMethod = $method
-                 WHERE Id = $id AND Status = 'New' AND CancelledAt IS NULL AND PaymentStatus = 'Unpaid'"
-            command.Parameters.AddWithValue("$id", orderId)
-            command.Parameters.AddWithValue("$method", PayAtCounter)
-            Return command.ExecuteNonQuery() = 1
-        End Using
-    End Function
-
-    Friend Function CancelUnpaidOrder(orderId As Long) As Boolean
-        Using connection = OpenDatabase(),
-              transaction = connection.BeginTransaction()
-            Using command = CreateCommand(connection, transaction,
-                "UPDATE Orders SET CancelledAt = $now
-                 WHERE Id = $id AND Status = 'New' AND CancelledAt IS NULL AND PaymentStatus = 'Unpaid'")
-                command.Parameters.AddWithValue("$id", orderId)
-                command.Parameters.AddWithValue("$now", UtcTimestamp())
-                If command.ExecuteNonQuery() <> 1 Then Return False
+    Friend Function CancelUnpaidOrder(id As Long) As Boolean
+        Using db = OpenDatabase(), tx = db.BeginTransaction()
+            Using cmd = Sql(db, tx, "UPDATE orders SET status='Cancelled' WHERE id=@p0 AND status='New' AND payment_status='Unpaid'", id)
+                If cmd.ExecuteNonQuery() <> 1 Then Return False
             End Using
-
-            Using command = CreateCommand(connection, transaction,
-                "UPDATE Products SET Stock = Stock + (
-                    SELECT SUM(Quantity) FROM OrderItems WHERE OrderId = $id AND ProductId = Products.Id
-                 )
-                 WHERE Id IN (SELECT ProductId FROM OrderItems WHERE OrderId = $id)")
-                command.Parameters.AddWithValue("$id", orderId)
-                command.ExecuteNonQuery()
+            Using cmd = Sql(db, tx, "UPDATE products p JOIN (SELECT product_id,SUM(quantity) AS qty FROM order_items WHERE order_id=@p0 GROUP BY product_id) i ON i.product_id=p.id SET p.stock=p.stock+i.qty", id)
+                cmd.ExecuteNonQuery()
             End Using
-
-            transaction.Commit()
+            tx.Commit()
             Return True
         End Using
     End Function
 
-    Private Function CreateCommand(connection As SqliteConnection, transaction As SqliteTransaction, sql As String) As SqliteCommand
-        Dim command = connection.CreateCommand()
-        command.Transaction = transaction
-        command.CommandText = sql
-        Return command
-    End Function
-
-    Private Function ToCents(amount As Decimal) As Long
-        Return Decimal.ToInt64(Math.Round(amount * 100D, 0, MidpointRounding.AwayFromZero))
-    End Function
-
-    Private Function UtcTimestamp() As String
-        Return Date.UtcNow.ToString("O", CultureInfo.InvariantCulture)
-    End Function
-
-    Private Function ParseTimestamp(value As String) As Date
-        Return Date.ParseExact(value, "O", CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind).ToLocalTime()
-    End Function
-
-    Friend Sub ShowDatabaseError(owner As System.Windows.Forms.Form, action As String, ex As Exception)
-        System.Windows.Forms.MessageBox.Show(owner, action & Environment.NewLine & ex.Message,
-            "Phantom Kiosk", System.Windows.Forms.MessageBoxButtons.OK,
-            System.Windows.Forms.MessageBoxIcon.Warning)
+    Friend Sub ArchiveCompletedOrders()
+        Using db = OpenDatabase(), cmd = Sql(db, Nothing, "UPDATE orders SET archived=1 WHERE status='Completed' AND archived=0")
+            cmd.ExecuteNonQuery()
+        End Using
     End Sub
 End Module

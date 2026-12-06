@@ -4,6 +4,10 @@ Imports System.Windows.Forms
 
 Public Class FPdashboard
     Private Sub FPdashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If Not KioskDatabase.ConnectAtStartup(Me) Then
+            Me.Close()
+            Return
+        End If
         Me.DoubleBuffered = True
     End Sub
 
