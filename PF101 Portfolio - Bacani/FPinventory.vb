@@ -96,31 +96,31 @@ Public Class FPinventory
         Return bmp
     End Function
 
-    Private Sub btnBrowseImage_Click(sender As Object, e As EventArgs) Handles btnBrowseImage.Click
-        Using dialog As New OpenFileDialog()
+    Private Sub btnBrowseImage_Click(sender As Object, e As EventArgs)
+        Using dialog As New OpenFileDialog
             dialog.Title = "Select Product Photo"
             dialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp"
-            If dialog.ShowDialog() <> DialogResult.OK Then Return
+            If dialog.ShowDialog <> DialogResult.OK Then Return
             Try
                 Dim data = File.ReadAllBytes(dialog.FileName)
                 SetPreview(LoadPhoto(data))
                 currentPhoto = data
             Catch ex As Exception
-                KioskDatabase.ShowDatabaseError(Me, "The photo could not be opened.", ex)
+                ShowDatabaseError(Me, "The photo could not be opened.", ex)
             End Try
         End Using
     End Sub
 
-    Private Sub btnClearImage_Click(sender As Object, e As EventArgs) Handles btnClearImage.Click
+    Private Sub btnClearImage_Click(sender As Object, e As EventArgs)
         currentPhoto = Nothing
         SetPreview(CreatePlaceholderBadge("NO IMG"))
     End Sub
 
-    Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+    Private Sub btnAdd_Click(sender As Object, e As EventArgs)
         SaveProduct(0)
     End Sub
 
-    Private Sub btnUpdate_Click(sender As Object, e As EventArgs) Handles btnUpdate.Click
+    Private Sub btnUpdate_Click(sender As Object, e As EventArgs)
         If selectedProductId = 0 Then
             MessageBox.Show(Me, "Select a product from the catalog first.")
             Return
@@ -151,15 +151,15 @@ Public Class FPinventory
         End Try
     End Sub
 
-    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs)
         If selectedProductId = 0 Then Return
         If MessageBox.Show(Me, "Remove this product from the menu?", "Remove Product",
                            MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return
         Try
-            KioskDatabase.RemoveProduct(selectedProductId)
-            ReloadInventory()
+            RemoveProduct(selectedProductId)
+            ReloadInventory
         Catch ex As Exception
-            KioskDatabase.ShowDatabaseError(Me, "The product could not be removed.", ex)
+            ShowDatabaseError(Me, "The product could not be removed.", ex)
         End Try
     End Sub
 
@@ -230,19 +230,19 @@ Public Class FPinventory
         SetPreview(CreatePlaceholderBadge("NO IMG"))
     End Sub
 
-    Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnBack.Click
-        Dim dash As New FPdashboard()
-        dash.Show()
-        Me.Close()
+    Private Sub btnBack_Click(sender As Object, e As EventArgs)
+        Dim dash As New FPdashboard
+        dash.Show
+        Close
     End Sub
 
-    Private Sub ActionButtons_MouseEnter(sender As Object, e As EventArgs) Handles btnBrowseImage.MouseEnter, btnClearImage.MouseEnter, btnAdd.MouseEnter, btnUpdate.MouseEnter, btnDelete.MouseEnter, btnBack.MouseEnter
+    Private Sub ActionButtons_MouseEnter(sender As Object, e As EventArgs)
         Dim btn = DirectCast(sender, Button)
         btn.Top -= 3
         btn.Cursor = Cursors.Hand
     End Sub
 
-    Private Sub ActionButtons_MouseLeave(sender As Object, e As EventArgs) Handles btnBrowseImage.MouseLeave, btnClearImage.MouseLeave, btnAdd.MouseLeave, btnUpdate.MouseLeave, btnDelete.MouseLeave, btnBack.MouseLeave
+    Private Sub ActionButtons_MouseLeave(sender As Object, e As EventArgs)
         Dim btn = DirectCast(sender, Button)
         btn.Top += 3
         btn.Cursor = Cursors.Default

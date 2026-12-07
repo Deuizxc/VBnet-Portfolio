@@ -19,11 +19,7 @@ Partial Class FPinventory
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
-        lblTitle = New PortfolioTitleBanner()
         pnlEditor = New Panel()
-        btnDelete = New PortfolioCommandButton()
-        btnUpdate = New PortfolioCommandButton()
-        btnAdd = New PortfolioCommandButton()
         txtStock = New TextBox()
         lblStock = New Label()
         txtPrice = New TextBox()
@@ -32,8 +28,6 @@ Partial Class FPinventory
         lblCategory = New Label()
         txtItemName = New TextBox()
         lblItem = New Label()
-        btnClearImage = New PortfolioCommandButton()
-        btnBrowseImage = New PortfolioCommandButton()
         picPreview = New PictureBox()
         lblEditorHeader = New Label()
         pnlGridContainer = New Panel()
@@ -43,35 +37,16 @@ Partial Class FPinventory
         txtSearch = New TextBox()
         lblSearch = New Label()
         lblGridHeader = New Label()
-        btnBack = New PortfolioCommandButton()
         pnlEditor.SuspendLayout()
         CType(picPreview, ComponentModel.ISupportInitialize).BeginInit()
         pnlGridContainer.SuspendLayout()
         CType(dgvInventory, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
-        ' lblTitle
-        ' 
-        lblTitle.AutoSize = False
-        lblTitle.Font = New Font("Arial", 16F, FontStyle.Bold Or FontStyle.Italic)
-        lblTitle.ForeColor = Color.WhiteSmoke
-        lblTitle.Location = New Point(25, 15)
-        lblTitle.BackColor = Color.FromArgb(20, 20, 23)
-        lblTitle.Padding = New Padding(10, 0, 0, 0)
-        lblTitle.UseMnemonic = False
-        lblTitle.TextAlign = ContentAlignment.MiddleLeft
-        lblTitle.Name = "lblTitle"
-        lblTitle.Size = New Size(625, 37)
-        lblTitle.TabIndex = 0
-        lblTitle.Text = "INVENTORY & MENU MANAGER"
-        ' 
         ' pnlEditor
         ' 
-        pnlEditor.BackColor = Color.FromArgb(39, 39, 44)
+        pnlEditor.BackColor = Color.FromArgb(CByte(39), CByte(39), CByte(44))
         pnlEditor.BorderStyle = BorderStyle.FixedSingle
-        pnlEditor.Controls.Add(btnDelete)
-        pnlEditor.Controls.Add(btnUpdate)
-        pnlEditor.Controls.Add(btnAdd)
         pnlEditor.Controls.Add(txtStock)
         pnlEditor.Controls.Add(lblStock)
         pnlEditor.Controls.Add(txtPrice)
@@ -80,8 +55,6 @@ Partial Class FPinventory
         pnlEditor.Controls.Add(lblCategory)
         pnlEditor.Controls.Add(txtItemName)
         pnlEditor.Controls.Add(lblItem)
-        pnlEditor.Controls.Add(btnClearImage)
-        pnlEditor.Controls.Add(btnBrowseImage)
         pnlEditor.Controls.Add(picPreview)
         pnlEditor.Controls.Add(lblEditorHeader)
         pnlEditor.Location = New Point(25, 60)
@@ -89,63 +62,12 @@ Partial Class FPinventory
         pnlEditor.Size = New Size(330, 420)
         pnlEditor.TabIndex = 2
         ' 
-        ' btnDelete
-        ' 
-        btnDelete.BackColor = Color.FromArgb(20, 20, 23)
-        btnDelete.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
-        btnDelete.FlatAppearance.BorderSize = 0
-        btnDelete.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnDelete.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
-        btnDelete.FlatStyle = FlatStyle.Flat
-        btnDelete.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
-        btnDelete.ForeColor = Color.WhiteSmoke
-        btnDelete.Location = New Point(168, 374)
-        btnDelete.Name = "btnDelete"
-        btnDelete.Size = New Size(142, 34)
-        btnDelete.TabIndex = 14
-        btnDelete.Text = "DELETE"
-        btnDelete.UseVisualStyleBackColor = False
-        ' 
-        ' btnUpdate
-        ' 
-        btnUpdate.BackColor = Color.FromArgb(20, 20, 23)
-        btnUpdate.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
-        btnUpdate.FlatAppearance.BorderSize = 0
-        btnUpdate.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnUpdate.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
-        btnUpdate.FlatStyle = FlatStyle.Flat
-        btnUpdate.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
-        btnUpdate.ForeColor = Color.WhiteSmoke
-        btnUpdate.Location = New Point(15, 374)
-        btnUpdate.Name = "btnUpdate"
-        btnUpdate.Size = New Size(142, 34)
-        btnUpdate.TabIndex = 13
-        btnUpdate.Text = "UPDATE"
-        btnUpdate.UseVisualStyleBackColor = False
-        ' 
-        ' btnAdd
-        ' 
-        btnAdd.BackColor = Color.FromArgb(184, 12, 36)
-        btnAdd.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
-        btnAdd.FlatAppearance.BorderSize = 0
-        btnAdd.FlatAppearance.MouseDownBackColor = Color.FromArgb(137, 9, 29)
-        btnAdd.FlatAppearance.MouseOverBackColor = Color.FromArgb(137, 9, 29)
-        btnAdd.FlatStyle = FlatStyle.Flat
-        btnAdd.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
-        btnAdd.ForeColor = Color.WhiteSmoke
-        btnAdd.Location = New Point(15, 332)
-        btnAdd.Name = "btnAdd"
-        btnAdd.Size = New Size(295, 34)
-        btnAdd.TabIndex = 12
-        btnAdd.Text = "+ ADD NEW PRODUCT"
-        btnAdd.UseVisualStyleBackColor = False
-        ' 
         ' txtStock
         ' 
         txtStock.BackColor = Color.WhiteSmoke
         txtStock.BorderStyle = BorderStyle.FixedSingle
         txtStock.Font = New Font("Segoe UI", 9.5F)
-        txtStock.ForeColor = Color.FromArgb(20, 20, 23)
+        txtStock.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         txtStock.Location = New Point(172, 288)
         txtStock.Name = "txtStock"
         txtStock.Size = New Size(138, 24)
@@ -154,7 +76,7 @@ Partial Class FPinventory
         ' lblStock
         ' 
         lblStock.AutoSize = True
-        lblStock.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblStock.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblStock.ForeColor = Color.WhiteSmoke
         lblStock.Location = New Point(172, 268)
         lblStock.Name = "lblStock"
@@ -167,7 +89,7 @@ Partial Class FPinventory
         txtPrice.BackColor = Color.WhiteSmoke
         txtPrice.BorderStyle = BorderStyle.FixedSingle
         txtPrice.Font = New Font("Segoe UI", 9.5F)
-        txtPrice.ForeColor = Color.FromArgb(20, 20, 23)
+        txtPrice.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         txtPrice.Location = New Point(15, 288)
         txtPrice.Name = "txtPrice"
         txtPrice.Size = New Size(138, 24)
@@ -176,7 +98,7 @@ Partial Class FPinventory
         ' lblPrice
         ' 
         lblPrice.AutoSize = True
-        lblPrice.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblPrice.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblPrice.ForeColor = Color.WhiteSmoke
         lblPrice.Location = New Point(15, 268)
         lblPrice.Name = "lblPrice"
@@ -190,7 +112,7 @@ Partial Class FPinventory
         cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList
         cmbCategory.FlatStyle = FlatStyle.Flat
         cmbCategory.Font = New Font("Segoe UI", 9.5F)
-        cmbCategory.ForeColor = Color.FromArgb(20, 20, 23)
+        cmbCategory.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         cmbCategory.FormattingEnabled = True
         cmbCategory.Items.AddRange(New Object() {"Meals", "Drinks", "Desserts"})
         cmbCategory.Location = New Point(15, 234)
@@ -201,7 +123,7 @@ Partial Class FPinventory
         ' lblCategory
         ' 
         lblCategory.AutoSize = True
-        lblCategory.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblCategory.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblCategory.ForeColor = Color.WhiteSmoke
         lblCategory.Location = New Point(15, 214)
         lblCategory.Name = "lblCategory"
@@ -214,7 +136,7 @@ Partial Class FPinventory
         txtItemName.BackColor = Color.WhiteSmoke
         txtItemName.BorderStyle = BorderStyle.FixedSingle
         txtItemName.Font = New Font("Segoe UI", 9.5F)
-        txtItemName.ForeColor = Color.FromArgb(20, 20, 23)
+        txtItemName.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         txtItemName.Location = New Point(15, 180)
         txtItemName.Name = "txtItemName"
         txtItemName.Size = New Size(295, 24)
@@ -223,7 +145,7 @@ Partial Class FPinventory
         ' lblItem
         ' 
         lblItem.AutoSize = True
-        lblItem.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblItem.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblItem.ForeColor = Color.WhiteSmoke
         lblItem.Location = New Point(15, 160)
         lblItem.Name = "lblItem"
@@ -231,43 +153,9 @@ Partial Class FPinventory
         lblItem.TabIndex = 4
         lblItem.Text = "Product Name"
         ' 
-        ' btnClearImage
-        ' 
-        btnClearImage.BackColor = Color.FromArgb(20, 20, 23)
-        btnClearImage.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
-        btnClearImage.FlatAppearance.BorderSize = 0
-        btnClearImage.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnClearImage.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
-        btnClearImage.FlatStyle = FlatStyle.Flat
-        btnClearImage.Font = New Font("Arial", 8.5F, FontStyle.Bold Or FontStyle.Italic)
-        btnClearImage.ForeColor = Color.WhiteSmoke
-        btnClearImage.Location = New Point(150, 98)
-        btnClearImage.Name = "btnClearImage"
-        btnClearImage.Size = New Size(160, 34)
-        btnClearImage.TabIndex = 3
-        btnClearImage.Text = "CLEAR PHOTO"
-        btnClearImage.UseVisualStyleBackColor = False
-        ' 
-        ' btnBrowseImage
-        ' 
-        btnBrowseImage.BackColor = Color.FromArgb(20, 20, 23)
-        btnBrowseImage.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
-        btnBrowseImage.FlatAppearance.BorderSize = 0
-        btnBrowseImage.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnBrowseImage.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
-        btnBrowseImage.FlatStyle = FlatStyle.Flat
-        btnBrowseImage.Font = New Font("Arial", 8.5F, FontStyle.Bold Or FontStyle.Italic)
-        btnBrowseImage.ForeColor = Color.WhiteSmoke
-        btnBrowseImage.Location = New Point(150, 52)
-        btnBrowseImage.Name = "btnBrowseImage"
-        btnBrowseImage.Size = New Size(160, 34)
-        btnBrowseImage.TabIndex = 2
-        btnBrowseImage.Text = "BROWSE PHOTO"
-        btnBrowseImage.UseVisualStyleBackColor = False
-        ' 
         ' picPreview
         ' 
-        picPreview.BackColor = Color.FromArgb(20, 20, 23)
+        picPreview.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         picPreview.BorderStyle = BorderStyle.FixedSingle
         picPreview.Location = New Point(15, 42)
         picPreview.Name = "picPreview"
@@ -279,19 +167,19 @@ Partial Class FPinventory
         ' lblEditorHeader
         ' 
         lblEditorHeader.AutoSize = True
-        lblEditorHeader.Font = New Font("Arial", 11.0F, FontStyle.Bold Or FontStyle.Italic)
+        lblEditorHeader.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        lblEditorHeader.Font = New Font("Arial", 11F, FontStyle.Bold Or FontStyle.Italic)
         lblEditorHeader.ForeColor = Color.WhiteSmoke
         lblEditorHeader.Location = New Point(15, 12)
-        lblEditorHeader.Padding = New Padding(7, 0, 7, 0)
-        lblEditorHeader.BackColor = Color.FromArgb(184, 12, 36)
         lblEditorHeader.Name = "lblEditorHeader"
-        lblEditorHeader.Size = New Size(142, 20)
+        lblEditorHeader.Padding = New Padding(7, 0, 7, 0)
+        lblEditorHeader.Size = New Size(163, 17)
         lblEditorHeader.TabIndex = 0
         lblEditorHeader.Text = "PRODUCT DETAILS"
         ' 
         ' pnlGridContainer
         ' 
-        pnlGridContainer.BackColor = Color.FromArgb(39, 39, 44)
+        pnlGridContainer.BackColor = Color.FromArgb(CByte(39), CByte(39), CByte(44))
         pnlGridContainer.BorderStyle = BorderStyle.FixedSingle
         pnlGridContainer.Controls.Add(dgvInventory)
         pnlGridContainer.Controls.Add(chkLowStockOnly)
@@ -304,47 +192,27 @@ Partial Class FPinventory
         pnlGridContainer.Size = New Size(545, 420)
         pnlGridContainer.TabIndex = 3
         ' 
-        ' chkLowStockOnly
-        '
-        chkLowStockOnly.AutoSize = True
-        chkLowStockOnly.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
-        chkLowStockOnly.ForeColor = Color.WhiteSmoke
-        chkLowStockOnly.Location = New Point(15, 43)
-        chkLowStockOnly.Name = "chkLowStockOnly"
-        chkLowStockOnly.TabIndex = 3
-        chkLowStockOnly.Text = "Low Stock Only"
-        chkLowStockOnly.UseVisualStyleBackColor = True
-        '
-        ' lblStockAlert
-        '
-        lblStockAlert.Font = New Font("Segoe UI", 9.0F)
-        lblStockAlert.ForeColor = Color.WhiteSmoke
-        lblStockAlert.Location = New Point(245, 41)
-        lblStockAlert.Name = "lblStockAlert"
-        lblStockAlert.Size = New Size(283, 22)
-        lblStockAlert.TextAlign = ContentAlignment.MiddleRight
-        '
         ' dgvInventory
-        '
+        ' 
         dgvInventory.AllowUserToAddRows = False
         dgvInventory.AllowUserToDeleteRows = False
         dgvInventory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        dgvInventory.BackgroundColor = Color.FromArgb(39, 39, 44)
+        dgvInventory.BackgroundColor = Color.FromArgb(CByte(39), CByte(39), CByte(44))
         dgvInventory.BorderStyle = BorderStyle.None
         DataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = Color.FromArgb(184, 12, 36)
-        DataGridViewCellStyle1.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        DataGridViewCellStyle1.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         DataGridViewCellStyle1.ForeColor = Color.WhiteSmoke
-        DataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(184, 12, 36)
+        DataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         DataGridViewCellStyle1.SelectionForeColor = Color.White
         dgvInventory.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         dgvInventory.ColumnHeadersHeight = 32
         dgvInventory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle2.BackColor = Color.WhiteSmoke
-        DataGridViewCellStyle2.Font = New Font("Segoe UI", 9.0F)
-        DataGridViewCellStyle2.ForeColor = Color.FromArgb(20, 20, 23)
-        DataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(184, 12, 36)
+        DataGridViewCellStyle2.Font = New Font("Segoe UI", 9F)
+        DataGridViewCellStyle2.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        DataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         DataGridViewCellStyle2.SelectionForeColor = Color.White
         DataGridViewCellStyle2.WrapMode = DataGridViewTriState.False
         dgvInventory.DefaultCellStyle = DataGridViewCellStyle2
@@ -360,12 +228,34 @@ Partial Class FPinventory
         dgvInventory.Size = New Size(513, 332)
         dgvInventory.TabIndex = 4
         ' 
+        ' chkLowStockOnly
+        ' 
+        chkLowStockOnly.AutoSize = True
+        chkLowStockOnly.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        chkLowStockOnly.ForeColor = Color.WhiteSmoke
+        chkLowStockOnly.Location = New Point(15, 43)
+        chkLowStockOnly.Name = "chkLowStockOnly"
+        chkLowStockOnly.Size = New Size(112, 19)
+        chkLowStockOnly.TabIndex = 3
+        chkLowStockOnly.Text = "Low Stock Only"
+        chkLowStockOnly.UseVisualStyleBackColor = True
+        ' 
+        ' lblStockAlert
+        ' 
+        lblStockAlert.Font = New Font("Segoe UI", 9F)
+        lblStockAlert.ForeColor = Color.WhiteSmoke
+        lblStockAlert.Location = New Point(245, 41)
+        lblStockAlert.Name = "lblStockAlert"
+        lblStockAlert.Size = New Size(283, 22)
+        lblStockAlert.TabIndex = 5
+        lblStockAlert.TextAlign = ContentAlignment.MiddleRight
+        ' 
         ' txtSearch
         ' 
         txtSearch.BackColor = Color.WhiteSmoke
         txtSearch.BorderStyle = BorderStyle.FixedSingle
-        txtSearch.Font = New Font("Segoe UI", 9.0F)
-        txtSearch.ForeColor = Color.FromArgb(20, 20, 23)
+        txtSearch.Font = New Font("Segoe UI", 9F)
+        txtSearch.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         txtSearch.Location = New Point(318, 11)
         txtSearch.Name = "txtSearch"
         txtSearch.Size = New Size(210, 23)
@@ -374,7 +264,7 @@ Partial Class FPinventory
         ' lblSearch
         ' 
         lblSearch.AutoSize = True
-        lblSearch.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblSearch.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblSearch.ForeColor = Color.WhiteSmoke
         lblSearch.Location = New Point(265, 14)
         lblSearch.Name = "lblSearch"
@@ -385,43 +275,25 @@ Partial Class FPinventory
         ' lblGridHeader
         ' 
         lblGridHeader.AutoSize = True
-        lblGridHeader.Font = New Font("Arial", 11.0F, FontStyle.Bold Or FontStyle.Italic)
+        lblGridHeader.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        lblGridHeader.Font = New Font("Arial", 11F, FontStyle.Bold Or FontStyle.Italic)
         lblGridHeader.ForeColor = Color.WhiteSmoke
         lblGridHeader.Location = New Point(15, 12)
-        lblGridHeader.Padding = New Padding(7, 0, 7, 0)
-        lblGridHeader.BackColor = Color.FromArgb(184, 12, 36)
         lblGridHeader.Name = "lblGridHeader"
-        lblGridHeader.Size = New Size(150, 20)
+        lblGridHeader.Padding = New Padding(7, 0, 7, 0)
+        lblGridHeader.Size = New Size(173, 17)
         lblGridHeader.TabIndex = 0
         lblGridHeader.Text = "CURRENT CATALOG"
         ' 
-        ' btnBack
-        ' 
-        btnBack.BackColor = Color.FromArgb(20, 20, 23)
-        btnBack.FlatAppearance.BorderColor = Color.WhiteSmoke
-        btnBack.FlatAppearance.BorderSize = 0
-        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
-        btnBack.FlatStyle = FlatStyle.Flat
-        btnBack.Font = New Font("Arial", 9.5F, FontStyle.Bold Or FontStyle.Italic)
-        btnBack.ForeColor = Color.WhiteSmoke
-        btnBack.Location = New Point(795, 14)
-        btnBack.Name = "btnBack"
-        btnBack.Size = New Size(120, 34)
-        btnBack.TabIndex = 1
-        btnBack.Text = "BACK"
-        btnBack.UseVisualStyleBackColor = False
-        ' 
         ' FPinventory
         ' 
-        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(20, 20, 23)
+        BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        BackgroundImageLayout = ImageLayout.Stretch
         ClientSize = New Size(940, 500)
         Controls.Add(pnlGridContainer)
         Controls.Add(pnlEditor)
-        Controls.Add(btnBack)
-        Controls.Add(lblTitle)
         FormBorderStyle = FormBorderStyle.None
         Name = "FPinventory"
         StartPosition = FormStartPosition.CenterScreen
@@ -433,7 +305,6 @@ Partial Class FPinventory
         pnlGridContainer.PerformLayout()
         CType(dgvInventory, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
-        PerformLayout()
     End Sub
 
     Friend WithEvents lblTitle As Label
