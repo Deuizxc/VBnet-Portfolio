@@ -19,6 +19,7 @@ Partial Class FPinventory
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FPinventory))
         pnlEditor = New Panel()
         txtStock = New TextBox()
         lblStock = New Label()
@@ -37,6 +38,7 @@ Partial Class FPinventory
         txtSearch = New TextBox()
         lblSearch = New Label()
         lblGridHeader = New Label()
+        Button1 = New Button()
         pnlEditor.SuspendLayout()
         CType(picPreview, ComponentModel.ISupportInitialize).BeginInit()
         pnlGridContainer.SuspendLayout()
@@ -285,6 +287,23 @@ Partial Class FPinventory
         lblGridHeader.TabIndex = 0
         lblGridHeader.Text = "CURRENT CATALOG"
         ' 
+        ' Button1
+        ' 
+        Button1.BackColor = Color.Transparent
+        Button1.BackgroundImage = CType(resources.GetObject("Button1.BackgroundImage"), Image)
+        Button1.BackgroundImageLayout = ImageLayout.Stretch
+        Button1.FlatAppearance.BorderSize = 0
+        Button1.FlatAppearance.MouseDownBackColor = Color.Transparent
+        Button1.FlatAppearance.MouseOverBackColor = Color.Transparent
+        Button1.FlatStyle = FlatStyle.Flat
+        Button1.Font = New Font("p5hatty", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Button1.ForeColor = Color.Transparent
+        Button1.Location = New Point(25, 12)
+        Button1.Name = "Button1"
+        Button1.Size = New Size(83, 33)
+        Button1.TabIndex = 15
+        Button1.UseVisualStyleBackColor = False
+        ' 
         ' FPinventory
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
@@ -292,6 +311,7 @@ Partial Class FPinventory
         BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         BackgroundImageLayout = ImageLayout.Stretch
         ClientSize = New Size(940, 500)
+        Controls.Add(Button1)
         Controls.Add(pnlGridContainer)
         Controls.Add(pnlEditor)
         FormBorderStyle = FormBorderStyle.None
@@ -332,4 +352,5 @@ Partial Class FPinventory
     Friend WithEvents dgvInventory As DataGridView
     Friend WithEvents chkLowStockOnly As CheckBox
     Friend WithEvents lblStockAlert As Label
+    Friend WithEvents Button1 As Button
 End Class
