@@ -121,7 +121,7 @@ Partial Class FPkiosk
         flpMenuGrid.BorderStyle = BorderStyle.FixedSingle
         flpMenuGrid.Location = New Point(20, 130)
         flpMenuGrid.Name = "flpMenuGrid"
-        flpMenuGrid.Size = New Size(514, 358)
+        flpMenuGrid.Size = New Size(514, 348)
         flpMenuGrid.TabIndex = 2
         ' 
         ' lblCartHeader
