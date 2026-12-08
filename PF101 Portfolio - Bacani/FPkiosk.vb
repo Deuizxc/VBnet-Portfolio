@@ -315,9 +315,9 @@ Public Class FPkiosk
     End Sub
 
     Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnBack.Click
-        Dim dash As New FPdashboard()
-        dash.Show()
-        Me.Close()
+        Dim dash As New FPdashboard
+        dash.Show
+        Close
     End Sub
 
     Private Sub ActionButtons_MouseEnter(sender As Object, e As EventArgs) Handles btnCatBurgers.MouseEnter, btnCatDrinks.MouseEnter, btnCatDesserts.MouseEnter, btnPay.MouseEnter, btnBack.MouseEnter

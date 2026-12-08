@@ -339,7 +339,7 @@ Partial Class FPinventory
         Button1.FlatStyle = FlatStyle.Flat
         Button1.Font = New Font("p5hatty", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Button1.ForeColor = Color.Transparent
-        Button1.Location = New Point(25, 12)
+        Button1.Location = New Point(22, 21)
         Button1.Name = "Button1"
         Button1.Size = New Size(83, 33)
         Button1.TabIndex = 15

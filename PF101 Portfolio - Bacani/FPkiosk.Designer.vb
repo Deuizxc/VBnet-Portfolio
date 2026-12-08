@@ -17,13 +17,13 @@ Partial Class FPkiosk
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FPkiosk))
         lblTitle = New PortfolioTitleBanner()
         pnlCategories = New FlowLayoutPanel()
         btnCatBurgers = New PortfolioCommandButton()
         btnCatDrinks = New PortfolioCommandButton()
         btnCatDesserts = New PortfolioCommandButton()
         flpMenuGrid = New KioskPhotoMenuGrid()
-        pnlCartContainer = New Panel()
         lblCartHeader = New Label()
         flpCartItems = New FlowLayoutPanel()
         lblTaxLabel = New Label()
@@ -33,85 +33,83 @@ Partial Class FPkiosk
         btnPay = New PortfolioCommandButton()
         btnBack = New PortfolioCommandButton()
         pnlCategories.SuspendLayout()
-        pnlCartContainer.SuspendLayout()
         SuspendLayout()
         ' 
         ' lblTitle
         ' 
-        lblTitle.AutoSize = False
-        lblTitle.Font = New Font("Arial", 16F, FontStyle.Bold Or FontStyle.Italic)
+        lblTitle.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        lblTitle.Font = New Font("Arial", 16.0F, FontStyle.Bold Or FontStyle.Italic)
         lblTitle.ForeColor = Color.WhiteSmoke
-        lblTitle.Location = New Point(30, 15)
-        lblTitle.BackColor = Color.FromArgb(20, 20, 23)
-        lblTitle.Padding = New Padding(10, 0, 0, 0)
-        lblTitle.UseMnemonic = False
-        lblTitle.TextAlign = ContentAlignment.MiddleLeft
+        lblTitle.Location = New Point(12, 20)
         lblTitle.Name = "lblTitle"
-        lblTitle.Size = New Size(520, 37)
+        lblTitle.Padding = New Padding(10, 0, 0, 0)
+        lblTitle.Size = New Size(522, 34)
         lblTitle.TabIndex = 0
         lblTitle.Text = "SELF-ORDER KIOSK POS"
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft
+        lblTitle.UseMnemonic = False
         ' 
         ' pnlCategories
         ' 
-        pnlCategories.BackColor = Color.FromArgb(39, 39, 44)
+        pnlCategories.BackColor = Color.FromArgb(CByte(39), CByte(39), CByte(44))
         pnlCategories.Controls.Add(btnCatBurgers)
         pnlCategories.Controls.Add(btnCatDrinks)
         pnlCategories.Controls.Add(btnCatDesserts)
-        pnlCategories.Location = New Point(30, 60)
+        pnlCategories.Location = New Point(12, 74)
         pnlCategories.Name = "pnlCategories"
-        pnlCategories.Size = New Size(540, 50)
+        pnlCategories.Size = New Size(522, 50)
         pnlCategories.TabIndex = 1
         ' 
         ' btnCatBurgers
         ' 
-        btnCatBurgers.BackColor = Color.FromArgb(20, 20, 23)
-        btnCatBurgers.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnCatBurgers.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnCatBurgers.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         btnCatBurgers.FlatAppearance.BorderSize = 0
-        btnCatBurgers.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnCatBurgers.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
+        btnCatBurgers.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnCatBurgers.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(54), CByte(54), CByte(61))
         btnCatBurgers.FlatStyle = FlatStyle.Flat
-        btnCatBurgers.Font = New Font("Arial", 9F, FontStyle.Bold Or FontStyle.Italic)
+        btnCatBurgers.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
         btnCatBurgers.ForeColor = Color.WhiteSmoke
         btnCatBurgers.Location = New Point(8, 8)
         btnCatBurgers.Margin = New Padding(8)
         btnCatBurgers.Name = "btnCatBurgers"
-        btnCatBurgers.Size = New Size(164, 35)
+        btnCatBurgers.Size = New Size(152, 35)
         btnCatBurgers.TabIndex = 0
         btnCatBurgers.Text = "MEALS"
         btnCatBurgers.UseVisualStyleBackColor = False
         ' 
         ' btnCatDrinks
         ' 
-        btnCatDrinks.BackColor = Color.FromArgb(20, 20, 23)
-        btnCatDrinks.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnCatDrinks.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnCatDrinks.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         btnCatDrinks.FlatAppearance.BorderSize = 0
-        btnCatDrinks.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnCatDrinks.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
+        btnCatDrinks.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnCatDrinks.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(54), CByte(54), CByte(61))
         btnCatDrinks.FlatStyle = FlatStyle.Flat
-        btnCatDrinks.Font = New Font("Arial", 9F, FontStyle.Bold Or FontStyle.Italic)
+        btnCatDrinks.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
         btnCatDrinks.ForeColor = Color.WhiteSmoke
-        btnCatDrinks.Location = New Point(188, 8)
+        btnCatDrinks.Location = New Point(176, 8)
         btnCatDrinks.Margin = New Padding(8)
         btnCatDrinks.Name = "btnCatDrinks"
-        btnCatDrinks.Size = New Size(164, 35)
+        btnCatDrinks.Size = New Size(152, 35)
         btnCatDrinks.TabIndex = 1
         btnCatDrinks.Text = "DRINKS"
         btnCatDrinks.UseVisualStyleBackColor = False
         ' 
         ' btnCatDesserts
         ' 
-        btnCatDesserts.BackColor = Color.FromArgb(20, 20, 23)
-        btnCatDesserts.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnCatDesserts.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnCatDesserts.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         btnCatDesserts.FlatAppearance.BorderSize = 0
-        btnCatDesserts.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnCatDesserts.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
+        btnCatDesserts.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnCatDesserts.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(54), CByte(54), CByte(61))
         btnCatDesserts.FlatStyle = FlatStyle.Flat
-        btnCatDesserts.Font = New Font("Arial", 9F, FontStyle.Bold Or FontStyle.Italic)
+        btnCatDesserts.Font = New Font("Arial", 9.0F, FontStyle.Bold Or FontStyle.Italic)
         btnCatDesserts.ForeColor = Color.WhiteSmoke
-        btnCatDesserts.Location = New Point(368, 8)
+        btnCatDesserts.Location = New Point(344, 8)
         btnCatDesserts.Margin = New Padding(8)
         btnCatDesserts.Name = "btnCatDesserts"
-        btnCatDesserts.Size = New Size(164, 35)
+        btnCatDesserts.Size = New Size(152, 35)
         btnCatDesserts.TabIndex = 2
         btnCatDesserts.Text = "DESSERTS"
         btnCatDesserts.UseVisualStyleBackColor = False
@@ -119,57 +117,40 @@ Partial Class FPkiosk
         ' flpMenuGrid
         ' 
         flpMenuGrid.AutoScroll = True
-        flpMenuGrid.BackColor = Color.FromArgb(20, 20, 23)
+        flpMenuGrid.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         flpMenuGrid.BorderStyle = BorderStyle.FixedSingle
-        flpMenuGrid.Location = New Point(30, 120)
+        flpMenuGrid.Location = New Point(12, 130)
         flpMenuGrid.Name = "flpMenuGrid"
-        flpMenuGrid.Size = New Size(540, 305)
+        flpMenuGrid.Size = New Size(522, 358)
         flpMenuGrid.TabIndex = 2
-        ' 
-        ' pnlCartContainer
-        ' 
-        pnlCartContainer.BackColor = Color.FromArgb(39, 39, 44)
-        pnlCartContainer.BorderStyle = BorderStyle.FixedSingle
-        pnlCartContainer.Controls.Add(lblCartHeader)
-        pnlCartContainer.Controls.Add(flpCartItems)
-        pnlCartContainer.Controls.Add(lblTaxLabel)
-        pnlCartContainer.Controls.Add(lblTaxValue)
-        pnlCartContainer.Controls.Add(lblTotalLabel)
-        pnlCartContainer.Controls.Add(lblTotalValue)
-        pnlCartContainer.Controls.Add(btnPay)
-        pnlCartContainer.Controls.Add(btnBack)
-        pnlCartContainer.Location = New Point(585, 15)
-        pnlCartContainer.Name = "pnlCartContainer"
-        pnlCartContainer.Size = New Size(340, 410)
-        pnlCartContainer.TabIndex = 3
         ' 
         ' lblCartHeader
         ' 
         lblCartHeader.AutoSize = True
+        lblCartHeader.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         lblCartHeader.Font = New Font("Arial", 11.25F, FontStyle.Bold Or FontStyle.Italic)
         lblCartHeader.ForeColor = Color.WhiteSmoke
-        lblCartHeader.Location = New Point(15, 12)
-        lblCartHeader.Padding = New Padding(7, 0, 7, 0)
-        lblCartHeader.BackColor = Color.FromArgb(184, 12, 36)
+        lblCartHeader.Location = New Point(556, 48)
         lblCartHeader.Name = "lblCartHeader"
-        lblCartHeader.Size = New Size(106, 20)
+        lblCartHeader.Padding = New Padding(7, 0, 7, 0)
+        lblCartHeader.Size = New Size(121, 17)
         lblCartHeader.TabIndex = 0
         lblCartHeader.Text = "Current Order"
         ' 
         ' flpCartItems
         ' 
         flpCartItems.AutoScroll = True
-        flpCartItems.BackColor = Color.FromArgb(20, 20, 23)
-        flpCartItems.Location = New Point(15, 45)
+        flpCartItems.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        flpCartItems.Location = New Point(556, 84)
         flpCartItems.Name = "flpCartItems"
-        flpCartItems.Size = New Size(308, 200)
+        flpCartItems.Size = New Size(351, 187)
         flpCartItems.TabIndex = 1
         ' 
         ' lblTaxLabel
         ' 
         lblTaxLabel.AutoSize = True
         lblTaxLabel.ForeColor = Color.WhiteSmoke
-        lblTaxLabel.Location = New Point(15, 258)
+        lblTaxLabel.Location = New Point(570, 292)
         lblTaxLabel.Name = "lblTaxLabel"
         lblTaxLabel.Size = New Size(57, 15)
         lblTaxLabel.TabIndex = 2
@@ -179,7 +160,7 @@ Partial Class FPkiosk
         ' 
         lblTaxValue.AutoSize = True
         lblTaxValue.ForeColor = Color.WhiteSmoke
-        lblTaxValue.Location = New Point(255, 258)
+        lblTaxValue.Location = New Point(763, 292)
         lblTaxValue.Name = "lblTaxValue"
         lblTaxValue.Size = New Size(35, 15)
         lblTaxValue.TabIndex = 3
@@ -190,7 +171,7 @@ Partial Class FPkiosk
         lblTotalLabel.AutoSize = True
         lblTotalLabel.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold)
         lblTotalLabel.ForeColor = Color.WhiteSmoke
-        lblTotalLabel.Location = New Point(15, 285)
+        lblTotalLabel.Location = New Point(570, 324)
         lblTotalLabel.Name = "lblTotalLabel"
         lblTotalLabel.Size = New Size(44, 20)
         lblTotalLabel.TabIndex = 4
@@ -201,7 +182,7 @@ Partial Class FPkiosk
         lblTotalValue.AutoSize = True
         lblTotalValue.Font = New Font("Segoe UI", 12.25F, FontStyle.Bold)
         lblTotalValue.ForeColor = Color.WhiteSmoke
-        lblTotalValue.Location = New Point(220, 283)
+        lblTotalValue.Location = New Point(763, 324)
         lblTotalValue.Name = "lblTotalValue"
         lblTotalValue.Size = New Size(56, 23)
         lblTotalValue.TabIndex = 5
@@ -209,74 +190,80 @@ Partial Class FPkiosk
         ' 
         ' btnPay
         ' 
-        btnPay.BackColor = Color.FromArgb(184, 12, 36)
-        btnPay.FlatAppearance.BorderColor = Color.FromArgb(184, 12, 36)
+        btnPay.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        btnPay.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         btnPay.FlatAppearance.BorderSize = 0
-        btnPay.FlatAppearance.MouseDownBackColor = Color.FromArgb(137, 9, 29)
-        btnPay.FlatAppearance.MouseOverBackColor = Color.FromArgb(137, 9, 29)
+        btnPay.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(137), CByte(9), CByte(29))
+        btnPay.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(137), CByte(9), CByte(29))
         btnPay.FlatStyle = FlatStyle.Flat
-        btnPay.Font = New Font("Arial", 10F, FontStyle.Bold Or FontStyle.Italic)
+        btnPay.Font = New Font("Arial", 10.0F, FontStyle.Bold Or FontStyle.Italic)
         btnPay.ForeColor = Color.WhiteSmoke
-        btnPay.Location = New Point(15, 320)
+        btnPay.Location = New Point(570, 387)
         btnPay.Name = "btnPay"
-        btnPay.Size = New Size(145, 38)
+        btnPay.Size = New Size(118, 38)
         btnPay.TabIndex = 6
         btnPay.Text = "CHECKOUT"
         btnPay.UseVisualStyleBackColor = False
         ' 
         ' btnBack
         ' 
-        btnBack.BackColor = Color.FromArgb(20, 20, 23)
+        btnBack.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         btnBack.FlatAppearance.BorderColor = Color.WhiteSmoke
         btnBack.FlatAppearance.BorderSize = 0
-        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(20, 20, 23)
-        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(54, 54, 61)
+        btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(54), CByte(54), CByte(61))
         btnBack.FlatStyle = FlatStyle.Flat
-        btnBack.Font = New Font("Arial", 10F, FontStyle.Bold Or FontStyle.Italic)
+        btnBack.Font = New Font("Arial", 10.0F, FontStyle.Bold Or FontStyle.Italic)
         btnBack.ForeColor = Color.WhiteSmoke
-        btnBack.Location = New Point(175, 320)
+        btnBack.Location = New Point(701, 387)
         btnBack.Name = "btnBack"
-        btnBack.Size = New Size(145, 38)
+        btnBack.Size = New Size(118, 38)
         btnBack.TabIndex = 7
         btnBack.Text = "BACK"
         btnBack.UseVisualStyleBackColor = False
         ' 
         ' FPkiosk
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(20, 20, 23)
-        ClientSize = New Size(940, 440)
-        Controls.Add(pnlCartContainer)
+        BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
+        BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), Image)
+        BackgroundImageLayout = ImageLayout.Stretch
+        ClientSize = New Size(940, 500)
+        Controls.Add(lblCartHeader)
+        Controls.Add(flpCartItems)
         Controls.Add(flpMenuGrid)
+        Controls.Add(lblTaxValue)
+        Controls.Add(lblTaxLabel)
+        Controls.Add(lblTotalValue)
         Controls.Add(pnlCategories)
         Controls.Add(lblTitle)
+        Controls.Add(lblTotalLabel)
+        Controls.Add(btnPay)
+        Controls.Add(btnBack)
+        DoubleBuffered = True
         FormBorderStyle = FormBorderStyle.None
         Name = "FPkiosk"
         StartPosition = FormStartPosition.CenterScreen
         Text = "FPkiosk"
         pnlCategories.ResumeLayout(False)
-        pnlCartContainer.ResumeLayout(False)
-        pnlCartContainer.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
-
-    Friend WithEvents lblTitle As Label
     Friend WithEvents pnlCategories As FlowLayoutPanel
-    Friend WithEvents btnCatBurgers As Button
-    Friend WithEvents btnCatDrinks As Button
-    Friend WithEvents btnCatDesserts As Button
     Friend WithEvents flpMenuGrid As KioskPhotoMenuGrid
-    Friend WithEvents pnlCartContainer As Panel
     Friend WithEvents lblCartHeader As Label
     Friend WithEvents flpCartItems As FlowLayoutPanel
     Friend WithEvents lblTaxLabel As Label
     Friend WithEvents lblTaxValue As Label
     Friend WithEvents lblTotalLabel As Label
     Friend WithEvents lblTotalValue As Label
-    Friend WithEvents btnPay As Button
-    Friend WithEvents btnBack As Button
+    Friend WithEvents lblTitle As PortfolioTitleBanner
+    Friend WithEvents btnCatBurgers As PortfolioCommandButton
+    Friend WithEvents btnCatDrinks As PortfolioCommandButton
+    Friend WithEvents btnCatDesserts As PortfolioCommandButton
+    Friend WithEvents btnPay As PortfolioCommandButton
+    Friend WithEvents btnBack As PortfolioCommandButton
 End Class
 
 ' Frames product pictures created by the kiosk, including cards added after a category change.
