@@ -119,9 +119,9 @@ Partial Class FPkiosk
         flpMenuGrid.AutoScroll = True
         flpMenuGrid.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         flpMenuGrid.BorderStyle = BorderStyle.FixedSingle
-        flpMenuGrid.Location = New Point(12, 130)
+        flpMenuGrid.Location = New Point(20, 130)
         flpMenuGrid.Name = "flpMenuGrid"
-        flpMenuGrid.Size = New Size(522, 358)
+        flpMenuGrid.Size = New Size(514, 358)
         flpMenuGrid.TabIndex = 2
         ' 
         ' lblCartHeader
