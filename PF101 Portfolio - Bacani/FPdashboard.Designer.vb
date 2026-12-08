@@ -27,20 +27,20 @@ Partial Class FPdashboard
         ' 
         ' btnKiosk
         ' 
-        btnKiosk.BackColor = Color.FromArgb(184, 12, 36)
+        btnKiosk.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
         btnKiosk.Cursor = Cursors.Hand
         btnKiosk.FlatAppearance.BorderColor = Color.Black
-        btnKiosk.FlatAppearance.MouseDownBackColor = Color.FromArgb(125, 8, 26)
-        btnKiosk.FlatAppearance.MouseOverBackColor = Color.FromArgb(210, 18, 45)
+        btnKiosk.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(125), CByte(8), CByte(26))
+        btnKiosk.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(210), CByte(18), CByte(45))
         btnKiosk.FlatStyle = FlatStyle.Flat
-        btnKiosk.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
+        btnKiosk.Font = New Font("Georgia", 12F, FontStyle.Bold)
         btnKiosk.ForeColor = Color.White
         btnKiosk.ImageAlign = ContentAlignment.MiddleLeft
-        btnKiosk.Location = New Point(362, 126)
+        btnKiosk.Location = New Point(410, 144)
         btnKiosk.MenuSymbol = "▶"
         btnKiosk.Name = "btnKiosk"
         btnKiosk.Padding = New Padding(10, 0, 8, 0)
-        btnKiosk.Size = New Size(354, 40)
+        btnKiosk.Size = New Size(443, 40)
         btnKiosk.TabIndex = 0
         btnKiosk.Text = "Start Order"
         btnKiosk.TextAlign = ContentAlignment.MiddleLeft
@@ -49,20 +49,20 @@ Partial Class FPdashboard
         ' 
         ' btnInventory
         ' 
-        btnInventory.BackColor = Color.FromArgb(20, 20, 23)
+        btnInventory.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         btnInventory.Cursor = Cursors.Hand
         btnInventory.FlatAppearance.BorderColor = Color.White
         btnInventory.FlatAppearance.MouseDownBackColor = Color.Black
-        btnInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
+        btnInventory.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(55), CByte(55), CByte(62))
         btnInventory.FlatStyle = FlatStyle.Flat
-        btnInventory.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
+        btnInventory.Font = New Font("Georgia", 12F, FontStyle.Bold)
         btnInventory.ForeColor = Color.White
         btnInventory.ImageAlign = ContentAlignment.MiddleLeft
-        btnInventory.Location = New Point(412, 301)
+        btnInventory.Location = New Point(470, 333)
         btnInventory.MenuSymbol = "▣"
         btnInventory.Name = "btnInventory"
         btnInventory.Padding = New Padding(10, 0, 8, 0)
-        btnInventory.Size = New Size(348, 40)
+        btnInventory.Size = New Size(404, 40)
         btnInventory.TabIndex = 2
         btnInventory.Text = "Manage Inventory"
         btnInventory.TextAlign = ContentAlignment.MiddleLeft
@@ -71,20 +71,20 @@ Partial Class FPdashboard
         ' 
         ' btnOrders
         ' 
-        btnOrders.BackColor = Color.FromArgb(20, 20, 23)
+        btnOrders.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         btnOrders.Cursor = Cursors.Hand
         btnOrders.FlatAppearance.BorderColor = Color.White
         btnOrders.FlatAppearance.MouseDownBackColor = Color.Black
-        btnOrders.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
+        btnOrders.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(55), CByte(55), CByte(62))
         btnOrders.FlatStyle = FlatStyle.Flat
-        btnOrders.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
+        btnOrders.Font = New Font("Georgia", 12F, FontStyle.Bold)
         btnOrders.ForeColor = Color.White
         btnOrders.ImageAlign = ContentAlignment.MiddleLeft
-        btnOrders.Location = New Point(362, 185)
+        btnOrders.Location = New Point(410, 206)
         btnOrders.MenuSymbol = "☷"
         btnOrders.Name = "btnOrders"
         btnOrders.Padding = New Padding(10, 0, 8, 0)
-        btnOrders.Size = New Size(354, 40)
+        btnOrders.Size = New Size(443, 40)
         btnOrders.TabIndex = 1
         btnOrders.Text = "Order Queue"
         btnOrders.TextAlign = ContentAlignment.MiddleLeft
@@ -93,20 +93,20 @@ Partial Class FPdashboard
         ' 
         ' btnReports
         ' 
-        btnReports.BackColor = Color.FromArgb(20, 20, 23)
+        btnReports.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         btnReports.Cursor = Cursors.Hand
         btnReports.FlatAppearance.BorderColor = Color.White
         btnReports.FlatAppearance.MouseDownBackColor = Color.Black
-        btnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
+        btnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(55), CByte(55), CByte(62))
         btnReports.FlatStyle = FlatStyle.Flat
-        btnReports.Font = New Font("Georgia", 12.0F, FontStyle.Bold)
+        btnReports.Font = New Font("Georgia", 12F, FontStyle.Bold)
         btnReports.ForeColor = Color.White
         btnReports.ImageAlign = ContentAlignment.MiddleLeft
-        btnReports.Location = New Point(412, 358)
+        btnReports.Location = New Point(470, 396)
         btnReports.MenuSymbol = "▥"
         btnReports.Name = "btnReports"
         btnReports.Padding = New Padding(10, 0, 8, 0)
-        btnReports.Size = New Size(348, 40)
+        btnReports.Size = New Size(404, 40)
         btnReports.TabIndex = 3
         btnReports.Text = "Sales Reports"
         btnReports.TextAlign = ContentAlignment.MiddleLeft
@@ -115,14 +115,14 @@ Partial Class FPdashboard
         ' 
         ' Button1
         ' 
-        Button1.BackColor = Color.FromArgb(20, 20, 23)
+        Button1.BackColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
         Button1.Cursor = Cursors.Hand
         Button1.FlatAppearance.BorderColor = Color.White
         Button1.FlatAppearance.BorderSize = 2
         Button1.FlatAppearance.MouseDownBackColor = Color.Black
-        Button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 55, 62)
+        Button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(55), CByte(55), CByte(62))
         Button1.FlatStyle = FlatStyle.Flat
-        Button1.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold)
+        Button1.Font = New Font("Segoe UI", 11F, FontStyle.Bold)
         Button1.ForeColor = Color.White
         Button1.Location = New Point(12, 12)
         Button1.Name = "Button1"
@@ -138,7 +138,7 @@ Partial Class FPdashboard
         BackColor = Color.DarkGray
         BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), Image)
         BackgroundImageLayout = ImageLayout.Stretch
-        ClientSize = New Size(800, 450)
+        ClientSize = New Size(940, 500)
         Controls.Add(Button1)
         Controls.Add(btnReports)
         Controls.Add(btnOrders)
