@@ -29,6 +29,11 @@ Partial Class FPinventory
         txtItemName = New TextBox()
         lblItem = New Label()
         picPreview = New PictureBox()
+        btnBrowseImage = New Button()
+        btnClearImage = New Button()
+        btnAdd = New Button()
+        btnUpdate = New Button()
+        btnDelete = New Button()
         lblEditorHeader = New Label()
         dgvInventory = New DataGridView()
         chkLowStockOnly = New CheckBox()
@@ -47,9 +52,9 @@ Partial Class FPinventory
         txtStock.BorderStyle = BorderStyle.FixedSingle
         txtStock.Font = New Font("Segoe UI", 9.5F)
         txtStock.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
-        txtStock.Location = New Point(243, 372)
+        txtStock.Location = New Point(217, 372)
         txtStock.Name = "txtStock"
-        txtStock.Size = New Size(100, 24)
+        txtStock.Size = New Size(126, 24)
         txtStock.TabIndex = 11
         ' 
         ' lblStock
@@ -57,7 +62,7 @@ Partial Class FPinventory
         lblStock.AutoSize = True
         lblStock.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
         lblStock.ForeColor = Color.WhiteSmoke
-        lblStock.Location = New Point(243, 341)
+        lblStock.Location = New Point(217, 341)
         lblStock.Name = "lblStock"
         lblStock.Size = New Size(72, 15)
         lblStock.TabIndex = 10
@@ -69,9 +74,9 @@ Partial Class FPinventory
         txtPrice.BorderStyle = BorderStyle.FixedSingle
         txtPrice.Font = New Font("Segoe UI", 9.5F)
         txtPrice.ForeColor = Color.FromArgb(CByte(20), CByte(20), CByte(23))
-        txtPrice.Location = New Point(142, 372)
+        txtPrice.Location = New Point(48, 372)
         txtPrice.Name = "txtPrice"
-        txtPrice.Size = New Size(82, 24)
+        txtPrice.Size = New Size(123, 24)
         txtPrice.TabIndex = 9
         ' 
         ' lblPrice
@@ -79,7 +84,7 @@ Partial Class FPinventory
         lblPrice.AutoSize = True
         lblPrice.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
         lblPrice.ForeColor = Color.WhiteSmoke
-        lblPrice.Location = New Point(142, 341)
+        lblPrice.Location = New Point(48, 341)
         lblPrice.Name = "lblPrice"
         lblPrice.Size = New Size(54, 15)
         lblPrice.TabIndex = 8
@@ -142,6 +147,80 @@ Partial Class FPinventory
         picPreview.SizeMode = PictureBoxSizeMode.Zoom
         picPreview.TabIndex = 1
         picPreview.TabStop = False
+        ' 
+        ' btnBrowseImage
+        ' 
+        btnBrowseImage.BackColor = Color.FromArgb(CByte(30), CByte(30), CByte(34))
+        btnBrowseImage.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        btnBrowseImage.FlatAppearance.BorderSize = 2
+        btnBrowseImage.FlatStyle = FlatStyle.Flat
+        btnBrowseImage.Font = New Font("Segoe UI", 8.5F, FontStyle.Bold)
+        btnBrowseImage.ForeColor = Color.WhiteSmoke
+        btnBrowseImage.Location = New Point(180, 106)
+        btnBrowseImage.Name = "btnBrowseImage"
+        btnBrowseImage.Size = New Size(163, 32)
+        btnBrowseImage.TabIndex = 18
+        btnBrowseImage.Text = "Browse Photo"
+        btnBrowseImage.UseVisualStyleBackColor = False
+        ' 
+        ' btnClearImage
+        ' 
+        btnClearImage.BackColor = Color.FromArgb(CByte(30), CByte(30), CByte(34))
+        btnClearImage.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        btnClearImage.FlatAppearance.BorderSize = 2
+        btnClearImage.FlatStyle = FlatStyle.Flat
+        btnClearImage.Font = New Font("Segoe UI", 8.5F, FontStyle.Bold)
+        btnClearImage.ForeColor = Color.WhiteSmoke
+        btnClearImage.Location = New Point(180, 146)
+        btnClearImage.Name = "btnClearImage"
+        btnClearImage.Size = New Size(163, 32)
+        btnClearImage.TabIndex = 19
+        btnClearImage.Text = "Clear Photo"
+        btnClearImage.UseVisualStyleBackColor = False
+        ' 
+        ' btnAdd
+        ' 
+        btnAdd.BackColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        btnAdd.FlatAppearance.BorderColor = Color.WhiteSmoke
+        btnAdd.FlatStyle = FlatStyle.Flat
+        btnAdd.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnAdd.ForeColor = Color.White
+        btnAdd.Location = New Point(48, 412)
+        btnAdd.Name = "btnAdd"
+        btnAdd.Size = New Size(92, 34)
+        btnAdd.TabIndex = 20
+        btnAdd.Text = "ADD"
+        btnAdd.UseVisualStyleBackColor = False
+        ' 
+        ' btnUpdate
+        ' 
+        btnUpdate.BackColor = Color.FromArgb(CByte(30), CByte(30), CByte(34))
+        btnUpdate.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        btnUpdate.FlatAppearance.BorderSize = 2
+        btnUpdate.FlatStyle = FlatStyle.Flat
+        btnUpdate.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnUpdate.ForeColor = Color.WhiteSmoke
+        btnUpdate.Location = New Point(149, 412)
+        btnUpdate.Name = "btnUpdate"
+        btnUpdate.Size = New Size(94, 34)
+        btnUpdate.TabIndex = 21
+        btnUpdate.Text = "UPDATE"
+        btnUpdate.UseVisualStyleBackColor = False
+        ' 
+        ' btnDelete
+        ' 
+        btnDelete.BackColor = Color.FromArgb(CByte(55), CByte(15), CByte(20))
+        btnDelete.FlatAppearance.BorderColor = Color.FromArgb(CByte(184), CByte(12), CByte(36))
+        btnDelete.FlatAppearance.BorderSize = 2
+        btnDelete.FlatStyle = FlatStyle.Flat
+        btnDelete.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnDelete.ForeColor = Color.WhiteSmoke
+        btnDelete.Location = New Point(251, 412)
+        btnDelete.Name = "btnDelete"
+        btnDelete.Size = New Size(92, 34)
+        btnDelete.TabIndex = 22
+        btnDelete.Text = "DELETE"
+        btnDelete.UseVisualStyleBackColor = False
         ' 
         ' lblEditorHeader
         ' 
@@ -274,6 +353,11 @@ Partial Class FPinventory
         BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), Image)
         BackgroundImageLayout = ImageLayout.Stretch
         ClientSize = New Size(940, 500)
+        Controls.Add(btnBrowseImage)
+        Controls.Add(btnClearImage)
+        Controls.Add(btnAdd)
+        Controls.Add(btnUpdate)
+        Controls.Add(btnDelete)
         Controls.Add(lblCategory)
         Controls.Add(cmbCategory)
         Controls.Add(lblPrice)
@@ -301,9 +385,6 @@ Partial Class FPinventory
         ResumeLayout(False)
         PerformLayout()
     End Sub
-
-    Friend WithEvents lblTitle As Label
-    Friend WithEvents btnBack As Button
     Friend WithEvents lblEditorHeader As Label
     Friend WithEvents picPreview As PictureBox
     Friend WithEvents btnBrowseImage As Button

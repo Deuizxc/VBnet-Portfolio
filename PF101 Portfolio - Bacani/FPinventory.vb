@@ -11,7 +11,9 @@ Public Class FPinventory
 
     Private Sub FPinventory_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.DoubleBuffered = True
-        cmbCategory.SelectedIndex = 0
+        If cmbCategory.Items.Count > 0 AndAlso cmbCategory.SelectedIndex < 0 Then
+            cmbCategory.SelectedIndex = 0
+        End If
 
         dtInventory.Columns.Add("Photo", GetType(Image))
         dtInventory.Columns.Add("ItemName", GetType(String))
@@ -23,7 +25,6 @@ Public Class FPinventory
 
         dgvInventory.DataSource = dtInventory
 
-        ' Format columns cleanly
         If dgvInventory.Columns.Contains("Photo") Then
             Dim imgCol = DirectCast(dgvInventory.Columns("Photo"), DataGridViewImageColumn)
             imgCol.ImageLayout = DataGridViewImageCellLayout.Zoom
@@ -35,8 +36,14 @@ Public Class FPinventory
             dgvInventory.Columns("Price").DefaultCellStyle.Format = "₱#,##0.00"
         End If
 
-        dgvInventory.Columns("ProductId").Visible = False
-        dgvInventory.Columns("PhotoBytes").Visible = False
+        If dgvInventory.Columns.Contains("ProductId") Then
+            dgvInventory.Columns("ProductId").Visible = False
+        End If
+
+        If dgvInventory.Columns.Contains("PhotoBytes") Then
+            dgvInventory.Columns("PhotoBytes").Visible = False
+        End If
+
         ReloadInventory()
     End Sub
 
@@ -45,16 +52,21 @@ Public Class FPinventory
             Dim products = KioskDatabase.GetProducts()
             ClearEditorFields()
             For Each row As DataRow In dtInventory.Rows
-                DirectCast(row("Photo"), Image).Dispose()
+                Dim img = TryCast(row("Photo"), Image)
+                If img IsNot Nothing Then img.Dispose()
             Next
             dtInventory.Clear()
 
             For Each product In products
-                Dim initials = product.Name.Substring(0, Math.Min(2, product.Name.Length)).ToUpperInvariant()
+                Dim safeName = If(product.Name, String.Empty).Trim()
+                Dim initials = If(safeName.Length > 0,
+                                  safeName.Substring(0, Math.Min(2, safeName.Length)).ToUpperInvariant(),
+                                  "NA")
                 Dim picture = If(product.Photo Is Nothing, CreatePlaceholderBadge(initials), LoadPhoto(product.Photo))
                 dtInventory.Rows.Add(picture, product.Name, product.Category, product.Price,
                                      product.Stock, product.Id, If(CType(product.Photo, Object), DBNull.Value))
             Next
+
             Dim lowStockCount As Integer = dtInventory.Select($"Stock <= {LowStockThreshold}").Length
             Dim productLabel As String = If(lowStockCount = 1, "product", "products")
             lblStockAlert.Text = $"{lowStockCount} {productLabel} at {LowStockThreshold} units or fewer"
@@ -96,31 +108,31 @@ Public Class FPinventory
         Return bmp
     End Function
 
-    Private Sub btnBrowseImage_Click(sender As Object, e As EventArgs)
-        Using dialog As New OpenFileDialog
+    Private Sub btnBrowseImage_Click(sender As Object, e As EventArgs) Handles btnBrowseImage.Click
+        Using dialog As New OpenFileDialog()
             dialog.Title = "Select Product Photo"
             dialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp"
-            If dialog.ShowDialog <> DialogResult.OK Then Return
+            If dialog.ShowDialog(Me) <> DialogResult.OK Then Return
             Try
                 Dim data = File.ReadAllBytes(dialog.FileName)
                 SetPreview(LoadPhoto(data))
                 currentPhoto = data
             Catch ex As Exception
-                ShowDatabaseError(Me, "The photo could not be opened.", ex)
+                KioskDatabase.ShowDatabaseError(Me, "The photo could not be opened.", ex)
             End Try
         End Using
     End Sub
 
-    Private Sub btnClearImage_Click(sender As Object, e As EventArgs)
+    Private Sub btnClearImage_Click(sender As Object, e As EventArgs) Handles btnClearImage.Click
         currentPhoto = Nothing
         SetPreview(CreatePlaceholderBadge("NO IMG"))
     End Sub
 
-    Private Sub btnAdd_Click(sender As Object, e As EventArgs)
+    Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         SaveProduct(0)
     End Sub
 
-    Private Sub btnUpdate_Click(sender As Object, e As EventArgs)
+    Private Sub btnUpdate_Click(sender As Object, e As EventArgs) Handles btnUpdate.Click
         If selectedProductId = 0 Then
             MessageBox.Show(Me, "Select a product from the catalog first.")
             Return
@@ -141,9 +153,12 @@ Public Class FPinventory
 
         Try
             KioskDatabase.SaveProduct(New KioskDatabase.ProductRecord With {
-                .Id = productId, .Name = txtItemName.Text.Trim(),
-                .Category = cmbCategory.SelectedItem.ToString(), .Price = price,
-                .Stock = stock, .Photo = currentPhoto
+                .Id = productId,
+                .Name = txtItemName.Text.Trim(),
+                .Category = cmbCategory.SelectedItem.ToString(),
+                .Price = price,
+                .Stock = stock,
+                .Photo = currentPhoto
             }, selectedStock)
             ReloadInventory()
         Catch ex As Exception
@@ -151,15 +166,15 @@ Public Class FPinventory
         End Try
     End Sub
 
-    Private Sub btnDelete_Click(sender As Object, e As EventArgs)
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
         If selectedProductId = 0 Then Return
         If MessageBox.Show(Me, "Remove this product from the menu?", "Remove Product",
                            MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return
         Try
-            RemoveProduct(selectedProductId)
-            ReloadInventory
+            KioskDatabase.RemoveProduct(selectedProductId)
+            ReloadInventory()
         Catch ex As Exception
-            ShowDatabaseError(Me, "The product could not be removed.", ex)
+            KioskDatabase.ShowDatabaseError(Me, "The product could not be removed.", ex)
         End Try
     End Sub
 
@@ -176,7 +191,13 @@ Public Class FPinventory
         txtPrice.Text = CDec(row("Price")).ToString("0.00")
         txtStock.Text = selectedStock.ToString()
         currentPhoto = If(row.IsNull("PhotoBytes"), Nothing, DirectCast(row("PhotoBytes"), Byte()))
-        SetPreview(New Bitmap(DirectCast(row("Photo"), Image)))
+
+        Dim rowImg = TryCast(row("Photo"), Image)
+        If rowImg IsNot Nothing Then
+            SetPreview(New Bitmap(rowImg))
+        Else
+            SetPreview(CreatePlaceholderBadge("NO IMG"))
+        End If
     End Sub
 
     Private Sub InventoryFilterChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged, chkLowStockOnly.CheckedChanged
@@ -223,26 +244,26 @@ Public Class FPinventory
         txtItemName.Clear()
         txtPrice.Clear()
         txtStock.Clear()
-        cmbCategory.SelectedIndex = 0
+        If cmbCategory.Items.Count > 0 Then cmbCategory.SelectedIndex = 0
         selectedProductId = 0
         selectedStock = 0
         currentPhoto = Nothing
         SetPreview(CreatePlaceholderBadge("NO IMG"))
     End Sub
 
-    Private Sub btnBack_Click(sender As Object, e As EventArgs)
+    Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Dim dash As New FPdashboard
-        dash.Show
-        Close
+        dash.Show()
+        Close()
     End Sub
 
-    Private Sub ActionButtons_MouseEnter(sender As Object, e As EventArgs)
+    Private Sub ActionButtons_MouseEnter(sender As Object, e As EventArgs) Handles btnBrowseImage.MouseEnter, btnClearImage.MouseEnter, btnAdd.MouseEnter, btnUpdate.MouseEnter, btnDelete.MouseEnter, Button1.MouseEnter
         Dim btn = DirectCast(sender, Button)
         btn.Top -= 3
         btn.Cursor = Cursors.Hand
     End Sub
 
-    Private Sub ActionButtons_MouseLeave(sender As Object, e As EventArgs)
+    Private Sub ActionButtons_MouseLeave(sender As Object, e As EventArgs) Handles btnBrowseImage.MouseLeave, btnClearImage.MouseLeave, btnAdd.MouseLeave, btnUpdate.MouseLeave, btnDelete.MouseLeave, Button1.MouseLeave
         Dim btn = DirectCast(sender, Button)
         btn.Top += 3
         btn.Cursor = Cursors.Default
